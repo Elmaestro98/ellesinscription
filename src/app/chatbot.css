@@ -1,0 +1,185 @@
+/* ===== Chatbot Elles ===== */
+
+/* Bouton flottant */
+.cb-lanceur {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 64px; height: 64px; border-radius: 50%; border: 0;
+  background: var(--grad); cursor: pointer;
+  box-shadow: 0 12px 30px -8px rgba(74, 0, 99, 0.6);
+  display: grid; place-items: center;
+  animation: pop 0.6s 1s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transition: transform 0.2s;
+}
+.cb-lanceur:hover { transform: scale(1.06); }
+.cb-lanceur:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(176, 38, 200, 0.35), 0 12px 30px -8px rgba(74, 0, 99, 0.6); }
+.cb-lanceur img { height: 38px; width: auto; }
+.cb-lanceur .cb-x { color: #fff; font-size: 32px; line-height: 1; }
+.cb-badge {
+  position: absolute; top: -2px; right: -2px;
+  min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px;
+  background: var(--err); color: #fff; font-size: 12px; font-weight: 700;
+  display: grid; place-items: center; border: 2px solid var(--bg);
+  animation: cbping 2s ease-in-out infinite;
+}
+
+/* Bulle d'invitation */
+.cb-teaser {
+  position: fixed; right: 20px; bottom: 96px; z-index: 60;
+  display: flex; align-items: flex-start;
+  background: var(--card); border-radius: 18px 18px 4px 18px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+  animation: cbmonte 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  max-width: 250px;
+}
+.cb-teaser-txt {
+  background: none; border: 0; cursor: pointer; text-align: left;
+  padding: 12px 4px 12px 16px; font-weight: 600; color: var(--deep); font-size: 15px;
+}
+.cb-teaser-txt span { font-weight: 400; color: var(--mut); font-size: 13px; }
+.cb-teaser-x {
+  background: none; border: 0; cursor: pointer; color: var(--mut);
+  font-size: 20px; min-width: 36px; min-height: 36px;
+}
+
+/* Fenêtre */
+.cb-fenetre {
+  display: flex; flex-direction: column;
+  background: var(--card); overflow: hidden;
+}
+.cb-bulle-fen {
+  position: fixed; right: 20px; bottom: 96px; z-index: 61;
+  width: min(380px, calc(100vw - 32px));
+  height: min(580px, calc(100dvh - 120px));
+  border-radius: var(--r-card);
+  box-shadow: 0 30px 70px -20px rgba(74, 0, 99, 0.55);
+  border: 1px solid var(--line);
+  transform-origin: bottom right;
+  animation: cbouvre 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+@media (max-width: 520px) {
+  .cb-bulle-fen { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+  .cb-lanceur.ouvert { display: none; }
+}
+.cb-page {
+  height: min(640px, calc(100dvh - 140px)); min-height: 460px;
+  border-radius: var(--r-card); box-shadow: var(--shadow);
+}
+
+.cb-tete {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #4a0063, #7b0fa0);
+  color: #fff; padding: 12px 10px 12px 16px;
+}
+.cb-tete img { height: 36px; width: auto; }
+.cb-tete div { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.cb-tete strong { font-size: 16px; }
+.cb-tete span { font-size: 12px; opacity: 0.85; display: flex; align-items: center; gap: 6px; }
+.cb-point { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; display: inline-block; animation: livepulse 2s infinite; }
+.cb-icone {
+  background: rgba(255, 255, 255, 0.12); border: 0; color: #fff; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 12px; font-size: 22px; line-height: 1;
+}
+.cb-icone:hover { background: rgba(255, 255, 255, 0.25); }
+.cb-icone:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
+
+/* Fil de discussion */
+.cb-fil {
+  flex: 1; overflow-y: auto; padding: 16px 14px 8px;
+  display: flex; flex-direction: column; gap: 10px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(176, 38, 200, 0.07), transparent 40%),
+    var(--bg);
+  overscroll-behavior: contain;
+}
+.cb-msg {
+  max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.5;
+  border-radius: 18px; animation: cbmsg 0.3s ease-out both; word-wrap: break-word;
+}
+.cb-msg p { margin: 0 0 6px; }
+.cb-msg p:last-child { margin-bottom: 0; }
+.cb-msg ul { margin: 4px 0 8px; padding-left: 18px; }
+.cb-msg li { margin: 2px 0; }
+.cb-msg.bot { align-self: flex-start; background: var(--card); color: var(--ink); border-bottom-left-radius: 4px; box-shadow: 0 2px 8px -4px rgba(74, 0, 99, 0.25); }
+.cb-msg.moi { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 4px; }
+.cb-msg strong { color: var(--vio); }
+.cb-msg.moi strong { color: #fff; }
+
+.cb-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 8px 0 2px; min-height: 42px; padding: 8px 16px;
+  border-radius: var(--r-pill); border: 0; cursor: pointer;
+  background: var(--grad); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+  transition: transform 0.15s;
+}
+.cb-cta:hover { transform: translateY(-1px); }
+.cb-cta:focus-visible { outline: none; box-shadow: var(--focus); }
+.cb-cta.wa { background: var(--wa); }
+
+/* "En train d'écrire…" */
+.cb-ecrit { display: flex; gap: 5px; padding: 14px 16px; }
+.cb-ecrit span { width: 8px; height: 8px; border-radius: 50%; background: var(--orc); opacity: 0.4; animation: cbpoint 1.2s infinite; }
+.cb-ecrit span:nth-child(2) { animation-delay: 0.15s; }
+.cb-ecrit span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Suggestions */
+.cb-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px; }
+.cb-suggestions button {
+  min-height: 38px; padding: 6px 13px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--orc); background: var(--card); color: var(--vio);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  animation: cbmsg 0.3s ease-out both;
+  transition: background 0.2s, color 0.2s;
+}
+.cb-suggestions button:nth-child(2) { animation-delay: 50ms; }
+.cb-suggestions button:nth-child(3) { animation-delay: 100ms; }
+.cb-suggestions button:nth-child(4) { animation-delay: 150ms; }
+.cb-suggestions button:nth-child(5) { animation-delay: 200ms; }
+.cb-suggestions button:hover { background: var(--vio); color: #fff; border-color: var(--vio); }
+.cb-suggestions button:focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* Zone de saisie */
+.cb-saisie { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--card); }
+.cb-saisie input {
+  flex: 1; min-height: 46px; padding: 0 16px; font-size: 16px;
+  border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--soft); outline: none;
+}
+.cb-saisie input:focus { border-color: var(--orc); box-shadow: var(--focus); }
+.cb-saisie button {
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--grad); color: #fff; font-size: 18px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.cb-saisie button:disabled { opacity: 0.4; cursor: default; }
+.cb-saisie button:not(:disabled):hover { transform: scale(1.06); }
+
+@keyframes cbping { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@keyframes cbmonte { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes cbouvre { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes cbmsg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cbpoint { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+@keyframes livepulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6); } 50% { box-shadow: 0 0 0 5px rgba(61, 220, 132, 0); } }
+
+/* Icônes du chatbot */
+.cb-icone, .cb-saisie button, .cb-teaser-x { display: inline-grid; place-items: center; }
+.cb-lanceur .cb-x { color: #fff; }
+
+
+/* ===== Corrections responsive ===== */
+/* Suggestions : assez grandes pour le doigt */
+.cb-suggestions button { min-height: 44px; }
+
+/* Petits écrans : bulle plus discrète */
+@media (max-width: 520px) {
+  .cb-lanceur { width: 56px; height: 56px; right: 14px; bottom: 14px; }
+  .cb-lanceur img { height: 32px; }
+}
+
+/* Pendant qu'on remplit le formulaire, la bulle s'efface pour ne rien cacher */
+.cb-lanceur, .cb-teaser { transition: scale 0.2s, visibility 0.2s, transform 0.2s; }
+body:has(#formulaire :is(input, textarea, select):focus) .cb-lanceur:not(.ouvert),
+body:has(#formulaire :is(input, textarea, select):focus) .cb-teaser {
+  visibility: hidden; scale: 0; pointer-events: none;
+}
+/* La zone de saisie ne doit jamais écraser le bouton Envoyer */
+.cb-saisie input { min-width: 0; }
+.cb-saisie button { flex: none; }

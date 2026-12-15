@@ -1,0 +1,846 @@
+/* ===== Charte graphique Elles ===== */
+:root {
+  color-scheme: light dark;
+
+  --deep: light-dark(#4a0063, #e3b6f2);
+  --vio: light-dark(#7b0fa0, #c770e0);
+  --orc: #b026c8;
+  --lilas: #d86be8;
+  --soft: light-dark(#f5ecf8, #2e0a3a);
+  --bg: light-dark(#f7effa, #170020);
+  --card: light-dark(#ffffff, #24002f);
+  --line: light-dark(#e6d3ee, #4a1c5a);
+  --ink: light-dark(#2b1a35, #f3e8f7);
+  --mut: light-dark(#6e5a78, #c4adcf);
+  --err: #d23c5e;
+  --wa: #1fa855;
+
+  --grad: linear-gradient(90deg, #7b0fa0, #b026c8);
+  --shadow: 0 24px 60px -24px rgba(74, 0, 99, 0.45);
+  --r-card: 24px;
+  --r-field: 14px;
+  --r-pill: 40px;
+  --focus: 0 0 0 4px rgba(176, 38, 200, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== En-tête ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #4a0063;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px 110px;
+}
+.hero-logo {
+  height: 96px; width: auto; margin: 0 auto 12px; display: block;
+  animation: pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  animation: up 0.7s 0.1s ease-out both;
+}
+.hero h1 em { font-style: normal; color: var(--lilas); }
+.signature {
+  font-family: var(--font-dancing), cursive;
+  font-weight: 600;
+  font-size: 24px;
+  color: #f0c7f8;
+  margin: 4px 0 0;
+  animation: up 0.7s 0.2s ease-out both;
+}
+.hero p.lead {
+  max-width: 460px; margin: 12px auto 0; opacity: 0.9;
+  animation: up 0.7s 0.3s ease-out both;
+}
+
+.leaf {
+  position: absolute;
+  border-radius: 0 100% 0 100%;
+  opacity: 0.35;
+  animation: fl 9s ease-in-out infinite;
+  pointer-events: none;
+}
+.leaf.l1 { width: 120px; height: 120px; background: var(--orc); top: -30px; left: -30px; }
+.leaf.l2 { width: 80px; height: 80px; background: var(--lilas); bottom: 40px; right: 8%; animation-delay: -3s; }
+.leaf.l3 { width: 60px; height: 60px; background: #7b0fa0; top: 30%; right: -10px; animation-delay: -6s; }
+
+/* ===== Carte du formulaire ===== */
+.wrap { max-width: 620px; margin: -80px auto 40px; padding: 0 16px; position: relative; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: up 0.7s 0.35s ease-out both;
+}
+
+.progress { height: 6px; background: var(--soft); }
+.progress span {
+  display: block; height: 100%;
+  background: var(--grad);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.steps {
+  display: flex; justify-content: space-between; gap: 4px;
+  padding: 16px 24px 0;
+  font-size: 13px; color: var(--mut);
+  list-style: none; margin: 0;
+}
+.steps li { flex: 1; text-align: center; }
+.steps li.on { color: var(--vio); font-weight: 600; }
+
+.body { padding: 20px 24px 28px; }
+.body h2 { font-size: 22px; font-weight: 700; color: var(--deep); margin: 0 0 4px; }
+.body .sub { color: var(--mut); margin: 0 0 20px; font-size: 14px; }
+
+.pane { animation: sin 0.4s ease-out both; }
+.pane.back { animation-name: sinb; }
+
+/* ===== Champs avec libellé flottant ===== */
+.field { position: relative; margin-bottom: 16px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 22px 16px 8px;
+  font-size: 16px;
+  background: var(--soft);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-field);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--mut) 50%),
+    linear-gradient(135deg, var(--mut) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 26px, calc(100% - 16px) 26px;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.field label {
+  position: absolute; left: 16px; top: 17px;
+  color: var(--mut);
+  pointer-events: none;
+  transition: transform 0.2s, font-size 0.2s, color 0.2s;
+  transform-origin: left;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--orc);
+  box-shadow: var(--focus);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select.filled + label {
+  transform: translateY(-11px);
+  font-size: 13px;
+  color: var(--vio);
+}
+.field.err input, .field.err select, .field.err textarea { border-color: var(--err); }
+.field.err, .group.err { animation: sh 0.4s; }
+.msg { color: var(--err); font-size: 13px; margin: 6px 2px 0; }
+.hint { color: var(--mut); font-size: 13px; margin: 6px 2px 0; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 0; } }
+
+/* ===== Puces ===== */
+.group { margin-bottom: 18px; }
+.group > .label { font-weight: 600; margin-bottom: 8px; display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: var(--orc); }
+.chip:focus-visible { outline: none; box-shadow: var(--focus); border-color: var(--orc); }
+.chip[aria-pressed="true"] {
+  background: var(--vio); border-color: var(--vio); color: #fff;
+  animation: ck 0.25s;
+}
+
+/* ===== Cases à cocher ===== */
+.check {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; margin-bottom: 12px;
+  border-radius: var(--r-field);
+  background: var(--soft);
+  cursor: pointer;
+  font-size: 14px;
+}
+.check input {
+  width: 22px; height: 22px; min-width: 22px; margin: 2px 0 0;
+  accent-color: var(--vio);
+}
+.check.err { outline: 1.5px solid var(--err); animation: sh 0.4s; }
+
+/* ===== Récapitulatif ===== */
+.recap {
+  background: var(--soft);
+  border-radius: var(--r-field);
+  padding: 4px 16px;
+  margin-bottom: 16px;
+}
+.recap dl { margin: 0; }
+.recap div {
+  display: grid; grid-template-columns: 130px 1fr; gap: 8px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+}
+.recap div:last-child { border-bottom: 0; }
+.recap dt { color: var(--mut); }
+.recap dd { margin: 0; font-weight: 600; overflow-wrap: break-word; }
+
+/* ===== Boutons ===== */
+.actions { display: flex; gap: 12px; margin-top: 8px; }
+.btn {
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--r-field);
+  border: 0;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+.btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn-primary { flex: 1; background: var(--grad); color: #fff; }
+.btn-ghost { background: var(--soft); color: var(--vio); }
+.btn-wa { background: var(--wa); color: #fff; animation: pl 2.4s ease-in-out infinite; }
+
+.alert {
+  background: rgba(210, 60, 94, 0.1);
+  color: var(--err);
+  border-radius: var(--r-field);
+  padding: 12px 14px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.footer {
+  text-align: center; color: var(--mut); font-size: 13px; padding: 0 16px 100px;
+}
+.hero-lien {
+  display: inline-block; margin-top: 14px; padding: 8px 16px; min-height: 40px;
+  border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.14);
+  color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+  animation: up 0.7s 0.4s ease-out both; transition: background 0.2s;
+  position: relative; z-index: 1;
+}
+.hero-lien:hover { background: rgba(255, 255, 255, 0.25); }
+.hero-lien:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
+#formulaire { scroll-margin-top: 16px; }
+.footer a { color: var(--vio); }
+
+/* ===== Écran de réussite ===== */
+.success { text-align: center; padding: 36px 24px 32px; position: relative; overflow: hidden; }
+.success img { height: 100px; width: auto; margin: 0 auto; display: block; animation: pop 0.8s both cubic-bezier(0.2, 1.4, 0.4, 1); }
+.success svg.ok { width: 72px; height: 72px; display: block; margin: 16px auto 8px; }
+.success svg.ok circle { stroke: var(--wa); stroke-width: 4; fill: none; stroke-dasharray: 220; stroke-dashoffset: 220; animation: dr 0.9s 0.2s ease-out forwards; }
+.success svg.ok path { stroke: var(--wa); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: dr 0.5s 0.9s ease-out forwards; }
+.success h2 { color: var(--deep); font-size: 26px; margin: 8px 0 6px; }
+.success p { color: var(--mut); margin: 0 auto 22px; max-width: 400px; }
+.success .leaf { animation: bs 2.4s ease-out forwards; opacity: 0; }
+.success .leaf.s1 { width: 40px; height: 40px; background: var(--orc); left: 15%; bottom: 0; }
+.success .leaf.s2 { width: 28px; height: 28px; background: var(--lilas); left: 70%; bottom: 0; animation-delay: 0.3s; }
+.success .leaf.s3 { width: 34px; height: 34px; background: #7b0fa0; left: 45%; bottom: 0; animation-delay: 0.6s; }
+
+/* Champ piège anti-robots : invisible pour les humains */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ===== Animations ===== */
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes fl { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes sin { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes sinb { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes ck { 50% { transform: scale(1.08); } }
+@keyframes sh { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes dr { to { stroke-dashoffset: 0; } }
+@keyframes bs { 0% { opacity: 0; transform: translateY(0) rotate(0); } 20% { opacity: 0.6; } 100% { opacity: 0; transform: translateY(-260px) rotate(120deg); } }
+@keyframes pl { 0%, 100% { box-shadow: 0 0 0 0 rgba(31, 168, 85, 0.45); } 50% { box-shadow: 0 0 0 10px rgba(31, 168, 85, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .success svg.ok circle, .success svg.ok path { stroke-dashoffset: 0; }
+}
+
+/* ===== Page /club ===== */
+.hero-court { padding-bottom: 100px; }
+.club-retour { text-align: center; margin: 20px 0 0; }
+.club-retour .btn { display: inline-flex; flex: none; padding: 12px 28px; }
+
+/* ===== Icônes ===== */
+.icone { flex-shrink: 0; vertical-align: -0.2em; }
+.hero-lien { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ===== Scène : femmes qui se donnent la main (scrolling scrub) =====
+   État par défaut = image finale (mains jointes et levées, fil de lumière allumé,
+   devise et compteur visibles). Les animations liées au défilement ne s'activent
+   que si le navigateur les gère et si l'appareil n'a pas demandé moins de mouvement.
+
+   Déroulé (en % du défilement de la scène) :
+   0-12  le texte d'intro s'efface          4-18  une femme seule apparaît
+   14-34 deux femmes la rejoignent           26-48 les deux dernières arrivent
+   40-80 la caméra se rapproche              48-60 elles se tendent la main
+   57-67 éclats de lumière                   58-72 le fil de lumière traverse les bras
+   69-86 mains levées, aube                  74-96 envol de feuilles
+   80-93 devise mot par mot                  89-99 compteur de membres */
+
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+.scene-sticky {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-contenu, .femmes, .scene-devise, .compteur { position: relative; z-index: 1; }
+.femmes { width: min(520px, 100%); margin: 18px auto 0; }
+.femmes svg { display: block; width: 100%; height: auto; overflow: visible; }
+.femmes .bras { transform-box: fill-box; }
+.femmes .bras-d { transform-origin: 0% 50%; rotate: -35deg; }
+.femmes .bras-g { transform-origin: 100% 50%; rotate: 35deg; }
+.femmes .penche { transform-box: fill-box; transform-origin: 50% 100%; }
+.femmes .robe { transform-box: fill-box; transform-origin: 50% 0%; }
+.femmes .lumiere {
+  fill: none; stroke: #ffc94d; stroke-width: 3.4; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; filter: url(#femmes-brille);
+}
+.femmes .eclat, .femmes .feuille-vol { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.scene-devise {
+  font-family: var(--font-dancing), cursive; font-weight: 600;
+  font-size: clamp(26px, 6vw, 36px); color: #f0c7f8; margin: 10px 0 0;
+}
+.scene-devise .mot { display: inline-block; }
+.compteur { margin: 4px 0 0; color: #f0c7f8; font-size: 15px; }
+.compteur strong { color: #fff; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scene-indice { display: none; }
+.scroll-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* La scène reste à l'écran pendant qu'on défile */
+    .scene {
+      height: 270vh; padding: 0; overflow: clip;
+      view-timeline: --scene block;
+    }
+    .scene-sticky {
+      position: sticky; top: 0;
+      height: 100vh; height: 100svh;
+      justify-content: safe center;
+      padding: 16px 20px 60px;
+      overflow: clip;
+      background:
+        radial-gradient(60% 70% at 15% 0%, rgba(176, 38, 200, 0.55), transparent 70%),
+        radial-gradient(55% 60% at 90% 100%, rgba(216, 107, 232, 0.35), transparent 70%),
+        #3a004e;
+      background-size: 170% 170%, 170% 170%, auto;
+      animation: sc-fond linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain 100%;
+    }
+    /* L'aube qui se lève derrière le groupe */
+    .scene-sticky::before {
+      content: ""; position: absolute; z-index: 0; pointer-events: none;
+      left: -20%; right: -20%; bottom: -25%; height: 85%;
+      background: radial-gradient(50% 60% at 50% 100%, rgba(255, 190, 110, 0.85), rgba(216, 107, 232, 0.5) 40%, transparent 72%);
+      animation: sc-aube linear both;
+      animation-timeline: --scene;
+      animation-range: contain 30% contain 95%;
+    }
+    .scene .hero-logo { height: clamp(52px, 9svh, 96px); margin-bottom: 6px; }
+    .scene .femmes { width: min(600px, 100%, 62svh); margin-top: 6px; }
+    .scene .scene-devise { margin-top: 4px; }
+
+    /* Barre de progression en haut de l'écran */
+    .scroll-progress {
+      display: block;
+      position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70;
+      background: var(--grad);
+      transform-origin: left; transform: scaleX(0);
+      animation: sc-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Indice "Faire défiler" */
+    .scene-indice {
+      display: inline-flex; align-items: center; gap: 6px; z-index: 1;
+      position: absolute; bottom: 18px; left: 50%; translate: -50% 0;
+      color: #f0c7f8; font-size: 13px; font-weight: 600; text-decoration: none;
+      padding: 8px 14px; border-radius: var(--r-pill);
+      animation: sc-fondu linear both, sc-rebond 1.6s ease-in-out infinite;
+      animation-timeline: --scene, auto;
+      animation-range: contain 0% contain 6%, normal;
+    }
+    .scene-indice:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
+
+    /* Le titre se fait discret, le texte d'introduction s'efface */
+    .hero-contenu { transform-origin: 50% 0; animation: sc-titre linear both; animation-timeline: --scene; animation-range: contain 0% contain 25%; }
+    .hero-efface { animation: sc-disparait linear both; animation-timeline: --scene; animation-range: contain 0% contain 12%; }
+
+    /* Caméra : la scène se rapproche quand elles se rejoignent */
+    .scene .femmes { transform-origin: 50% 85%; animation: sc-camera linear both; animation-timeline: --scene; animation-range: contain 40% contain 80%; }
+
+    /* Arrivées : d'abord la femme du centre, puis deux, puis deux */
+    .femmes .marche { animation-timeline: --scene; }
+    .femmes .marche.f2 { animation: sc-apparition linear both; animation-timeline: --scene; animation-range: contain 4% contain 18%; }
+    .femmes .marche.f0 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f0 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f0 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f0 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f0 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .marche.f1 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f1 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f1 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f1 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f1 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .marche.f3 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f3 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f3 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f3 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .f3 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
+    .femmes .marche.f4 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f4 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f4 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f4 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    .femmes .f4 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+
+    /* Elles se tendent la main, puis lèvent les mains ensemble */
+    .femmes .bras-d { animation: sc-bras-d linear both; animation-timeline: --scene; animation-range: contain 48% contain 86%; }
+    .femmes .bras-g { animation: sc-bras-g linear both; animation-timeline: --scene; animation-range: contain 48% contain 86%; }
+    .femmes .saut { animation: sc-saut linear both; animation-timeline: --scene; animation-range: contain 70% contain 88%; }
+
+    /* Éclats quand les mains se touchent, puis halo */
+    .femmes .eclat { animation: sc-eclat linear both; animation-timeline: --scene; animation-range: contain 57% contain 67%; }
+    .femmes .halo { animation: sc-apparait linear both; animation-timeline: --scene; animation-range: contain 66% contain 88%; }
+
+    /* Fil de lumière : traverse les bras de gauche à droite */
+    .femmes .f0 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
+    .femmes .f0 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
+    .femmes .f0 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
+    .femmes .f1 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
+    .femmes .f1 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
+    .femmes .f1 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
+    .femmes .f2 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
+    .femmes .f2 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
+    .femmes .f2 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
+    .femmes .f3 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
+    .femmes .f3 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
+    .femmes .f3 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
+    .femmes .f4 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
+    .femmes .f4 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
+    .femmes .f4 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
+
+    /* Envol de feuilles */
+    .femmes .feuille-vol { animation: sc-envol linear both; animation-timeline: --scene; }
+    .femmes .feuille-vol:nth-child(1) { animation-range: contain 74.0% contain 86.0%; }
+    .femmes .feuille-vol:nth-child(2) { animation-range: contain 75.2% contain 87.0%; }
+    .femmes .feuille-vol:nth-child(3) { animation-range: contain 76.4% contain 88.0%; }
+    .femmes .feuille-vol:nth-child(4) { animation-range: contain 77.6% contain 89.0%; }
+    .femmes .feuille-vol:nth-child(5) { animation-range: contain 78.8% contain 90.0%; }
+    .femmes .feuille-vol:nth-child(6) { animation-range: contain 80.0% contain 91.0%; }
+    .femmes .feuille-vol:nth-child(7) { animation-range: contain 81.2% contain 92.0%; }
+    .femmes .feuille-vol:nth-child(8) { animation-range: contain 82.4% contain 93.0%; }
+    .femmes .feuille-vol:nth-child(9) { animation-range: contain 83.6% contain 94.0%; }
+    .femmes .feuille-vol:nth-child(10) { animation-range: contain 84.8% contain 95.0%; }
+
+    /* La devise, mot par mot */
+    .scene-devise .mot { animation: sc-mot linear both; animation-timeline: --scene; }
+    .scene-devise .mot-1 { animation-range: contain 80% contain 85%; }
+    .scene-devise .mot-2 { animation-range: contain 84% contain 89%; }
+    .scene-devise .mot-3 { animation-range: contain 88% contain 93%; }
+
+    /* Compteur de membres qui compte au rythme du défilement */
+    .compteur { animation: sc-apparait linear both; animation-timeline: --scene; animation-range: contain 89% contain 93%; }
+    .compteur-txt { display: none; }
+    .compteur-n { counter-reset: n var(--n); }
+    .compteur-n::after { content: counter(n); }
+    .compteur-n { animation: sc-compte linear both; animation-timeline: --scene; animation-range: contain 89% contain 99%; }
+
+    /* Feuilles décoratives : parallaxe (s'ajoute au flottement) */
+    .scene .leaf {
+      animation: fl 9s ease-in-out infinite, sc-feuille linear both;
+      animation-timeline: auto, --scene;
+      animation-range: normal, contain 0% contain 100%;
+    }
+    .scene .leaf.l1 { --dx: -40px; --dy: 220px; --rot: 70deg; }
+    .scene .leaf.l2 { --dx: 60px; --dy: -200px; --rot: -60deg; animation-delay: -3s, 0s; }
+    .scene .leaf.l3 { --dx: -80px; --dy: 260px; --rot: 110deg; animation-delay: -6s, 0s; }
+
+    /* La carte du formulaire monte à sa place */
+    .scene + .wrap { margin-top: 0; }
+    #formulaire { animation: sc-carte linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+
+@keyframes sc-progress { to { transform: scaleX(1); } }
+@keyframes sc-fond { to { background-position: 100% 70%, 0% 0%, 0 0; } }
+@keyframes sc-aube { from { opacity: 0; translate: 0 30%; } to { opacity: 1; translate: 0 0; } }
+@keyframes sc-disparait { to { opacity: 0; translate: 0 -12px; visibility: hidden; } }
+@keyframes sc-fondu { to { opacity: 0; visibility: hidden; } }
+@keyframes sc-rebond { 50% { transform: translateY(5px); } }
+@keyframes sc-titre { to { scale: 0.82; translate: 0 -8px; } }
+@keyframes sc-camera { from { scale: 0.9; } to { scale: 1.06; } }
+@keyframes sc-apparition {
+  from { translate: var(--x) var(--y); opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes sc-marche {
+  0% { translate: var(--x) 0; opacity: 0; }
+  10% { opacity: 1; }
+  12.5% { translate: calc(var(--x) * 0.875) -4px; }
+  25% { translate: calc(var(--x) * 0.75) 0; }
+  37.5% { translate: calc(var(--x) * 0.625) -4px; }
+  50% { translate: calc(var(--x) * 0.5) 0; }
+  62.5% { translate: calc(var(--x) * 0.375) -4px; }
+  75% { translate: calc(var(--x) * 0.25) 0; }
+  87.5% { translate: calc(var(--x) * 0.125) -4px; }
+  100% { translate: 0 0; opacity: 1; }
+}
+/* Corps penché dans le sens de la marche, puis redressé */
+@keyframes sc-penche {
+  0%, 85% { rotate: calc(var(--sens) * 5deg); }
+  100% { rotate: 0deg; }
+}
+/* Le bas de la robe se balance à chaque pas */
+@keyframes sc-robe {
+  0%, 25%, 50%, 75% { transform: skewX(0deg); }
+  12.5%, 62.5% { transform: skewX(6deg); }
+  37.5%, 87.5% { transform: skewX(-6deg); }
+  100% { transform: skewX(0deg); }
+}
+/* Pas alternés : un pied se lève, puis l'autre */
+@keyframes sc-pied-g {
+  0%, 25%, 50%, 75%, 100% { translate: 0 0; }
+  12.5%, 62.5% { translate: 2px -4px; }
+}
+@keyframes sc-pied-d {
+  0%, 25%, 50%, 75%, 100% { translate: 0 0; }
+  37.5%, 87.5% { translate: -2px -4px; }
+}
+/* Bras : le long du corps (75°) → mains jointes (35°) → mains levées (-35°) */
+@keyframes sc-bras-d { 0% { rotate: 75deg; } 30% { rotate: 35deg; } 55% { rotate: 35deg; } 100% { rotate: -35deg; } }
+@keyframes sc-bras-g { 0% { rotate: -75deg; } 30% { rotate: -35deg; } 55% { rotate: -35deg; } 100% { rotate: 35deg; } }
+@keyframes sc-saut { 50% { translate: 0 -8px; } 100% { translate: 0 -3px; } }
+@keyframes sc-eclat {
+  0% { opacity: 0; scale: 0.2; }
+  45% { opacity: 0.95; scale: 1.3; }
+  100% { opacity: 0; scale: 2.2; }
+}
+/* Fil de lumière : bras gauche, épaules, bras droit */
+@keyframes sc-lum-1 { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 33%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sc-lum-2 { 0%, 33% { stroke-dashoffset: 1; opacity: 0; } 34% { opacity: 1; } 66%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sc-lum-3 { 0%, 66% { stroke-dashoffset: 1; opacity: 0; } 67% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sc-envol {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; scale: 0.4; }
+  20% { opacity: 1; scale: 1.5; }
+  75% { opacity: 0.9; }
+  100% { opacity: 0; translate: var(--lx) var(--ly); rotate: var(--lr); scale: 1.7; }
+}
+@keyframes sc-mot {
+  from { opacity: 0; translate: 0 14px; filter: blur(6px); scale: 0.9; }
+  to { opacity: 1; translate: 0 0; filter: none; scale: 1; }
+}
+@keyframes sc-compte { from { --n: 0; } to { --n: var(--total); } }
+@keyframes sc-apparait { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-feuille { to { translate: var(--dx) var(--dy); rotate: var(--rot); } }
+@keyframes sc-carte {
+  from { translate: 0 60px; scale: 0.96; }
+  to { translate: 0 0; scale: 1; }
+}
+
+/* ===== Réseaux sociaux ===== */
+.reseaux ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.reseaux a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; min-height: 44px; border-radius: 50%;
+  color: var(--vio); background: var(--soft); text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.reseaux a:hover { background: var(--vio); color: #fff; transform: translateY(-2px); }
+.reseaux a:focus-visible { outline: none; box-shadow: var(--focus); }
+.reseaux-titre { margin: 22px 0 8px; font-size: 14px; color: var(--mut); text-align: center; }
+.reseaux-pied { margin: 0 0 10px; }
+.reseaux-chatbot { margin: 8px 0 2px; }
+.reseaux-chatbot ul { justify-content: flex-start; gap: 6px; }
+.reseaux-chatbot a { border-radius: var(--r-pill); padding: 6px 14px 6px 10px; font-size: 14px; font-weight: 600; background: var(--grad); color: #fff; }
+.reseaux-chatbot a:hover { color: #fff; }
+.cb-msg .reseaux ul { padding-left: 0; margin: 0; }
+.reseaux-pied a, .reseaux-clair a { background: var(--card); border: 1.5px solid var(--line); }
+.reseaux-pied a:hover, .reseaux-clair a:hover { border-color: var(--vio); }
+
+
+/* ===== Écran de bienvenue (après l'envoi) =====
+   Déroulé : 0.2s badge · 0.3s titre mot par mot · 0.8s la nouvelle membre arrive
+   · 1.4s carte de membre · 2s étapes · 3s elle prend la main · 3.5s fil de lumière
+   · 4.2s toutes lèvent les mains · 4.5s envol de feuilles.
+   État par défaut = image finale (si l'appareil demande moins de mouvement). */
+.bv { text-align: center; padding: 28px 22px 30px; }
+.bv-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px;
+  padding: 6px 14px; border-radius: var(--r-pill);
+  background: rgba(31, 168, 85, 0.12); color: var(--wa); font-size: 13px; font-weight: 600;
+}
+.bv-badge svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bv-titre { margin: 8px 0 2px; font-size: clamp(26px, 6vw, 32px); color: var(--deep); line-height: 1.2; }
+.bv-mot { display: inline-block; margin: 0 0.14em; }
+.bv-sous { margin: 0; color: var(--mut); }
+.femmes.femmes-accueil {
+  width: min(380px, 100%); margin: 16px auto 0; padding: 26px 18px 10px;
+  border-radius: 20px; overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 50% 100%, rgba(255, 190, 110, 0.35), transparent 70%),
+    linear-gradient(160deg, #4a0063, #3a004e);
+}
+.femmes-accueil .toi { font-family: var(--font-poppins), sans-serif; font-size: 13px; font-weight: 700; fill: #e0a32e; }
+
+/* Carte de membre */
+.bv-carte {
+  position: relative; overflow: hidden;
+  max-width: 360px; margin: 18px auto 0; padding: 18px 20px 16px;
+  border-radius: 18px; text-align: left; color: #fff;
+  background: linear-gradient(135deg, #4a0063, #7b0fa0 55%, #b026c8);
+  box-shadow: 0 24px 50px -20px rgba(74, 0, 99, 0.6);
+}
+.bv-carte-haut { display: flex; align-items: center; gap: 10px; }
+.bv-carte-haut img { height: 34px; width: auto; }
+.bv-carte-haut strong { display: block; font-size: 18px; line-height: 1.1; }
+.bv-carte-haut span { font-size: 12px; opacity: 0.8; }
+.bv-carte-nom { margin: 16px 0 10px; font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+.bv-carte-infos { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+.bv-carte-infos dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+.bv-carte-infos dd { margin: 0; font-size: 14px; font-weight: 600; }
+.bv-carte-devise { margin: 12px 0 0; font-family: var(--font-dancing), cursive; font-size: 18px; color: #f0c7f8; }
+.bv-reflet {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%);
+  translate: -120% 0;
+}
+
+/* La suite */
+.bv-suite { max-width: 360px; margin: 24px auto 0; text-align: left; }
+.bv-suite h3 { margin: 0 0 6px; font-size: 16px; color: var(--deep); }
+.bv-suite ol { list-style: none; margin: 0; padding: 0; }
+.bv-suite li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.bv-suite li:last-child { border-bottom: 0; }
+.bv-puce {
+  flex: 0 0 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid var(--line); color: var(--mut); font-size: 13px; font-weight: 700;
+}
+.bv-suite li.fait .bv-puce { background: var(--wa); border-color: var(--wa); color: #fff; }
+.bv-puce svg { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bv-suite strong { display: block; font-size: 14px; color: var(--ink); }
+.bv-suite li span:not(.bv-puce) { font-size: 13px; color: var(--mut); }
+
+.bv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+.bv-actions .btn { flex: none; }
+.bv-info { margin: 10px 0 0; font-size: 13px; color: var(--mut); }
+.bv-signature { color: var(--orc); margin: 20px 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bv-badge { animation: up 0.5s 0.1s ease-out both; }
+  .bv-badge circle { stroke-dasharray: 64; stroke-dashoffset: 64; animation: dr 0.6s 0.2s ease-out forwards; }
+  .bv-badge path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: dr 0.35s 0.7s ease-out forwards; }
+  .bv-mot { animation: bv-mot 0.6s calc(0.3s + var(--i) * 0.2s) cubic-bezier(0.2, 1, 0.4, 1) both; }
+  .bv-sous { animation: up 0.6s 0.7s ease-out both; }
+  .bv-carte { animation: bv-carte 0.9s 1.4s cubic-bezier(0.2, 1.1, 0.35, 1) both; }
+  .bv-reflet { animation: bv-reflet 6s 2.3s ease-in-out infinite; }
+  .bv-suite li { animation: bv-etape 0.5s calc(2s + var(--i) * 0.3s) ease-out both; }
+  .bv-suite li.fait .bv-puce { animation: bv-coche 0.5s 2.2s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  .bv-puce path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: dr 0.4s 2.4s ease-out forwards; }
+  .bv-actions, .bv .reseaux, .bv-signature { animation: up 0.6s 2.9s ease-out both; }
+
+  /* Les femmes : animation dans le temps (et non plus au défilement) */
+  .femmes.femmes-accueil .marche,
+  .femmes.femmes-accueil .penche,
+  .femmes.femmes-accueil .robe,
+  .femmes.femmes-accueil .pied,
+  .femmes.femmes-accueil .lumiere,
+  .femmes.femmes-accueil .eclat { animation: none; }
+
+  .femmes.femmes-accueil .marche.f4 { animation: sc-marche 2.2s 0.8s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .penche { animation: sc-penche 2.2s 0.8s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .robe { animation: sc-robe 2.2s 0.8s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .pied-g { animation: sc-pied-g 2.2s 0.8s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .pied-d { animation: sc-pied-d 2.2s 0.8s linear both; animation-timeline: auto; animation-range: normal; }
+
+  /* Le groupe attend main dans la main, puis lève les mains avec elle */
+  .femmes.femmes-accueil .bras-d { animation: acc-leve-d 0.8s 4.2s ease-in-out both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .bras-g { animation: acc-leve-g 0.8s 4.2s ease-in-out both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .bras-d { animation: sc-bras-d 2s 3s ease-in-out both; }
+  .femmes.femmes-accueil .f4 .bras-g { animation: sc-bras-g 2s 3s ease-in-out both; }
+  .femmes.femmes-accueil .saut { animation: sc-saut 0.9s 4.2s ease-out both; animation-timeline: auto; animation-range: normal; }
+
+  /* Éclat quand elle prend la main, puis fil de lumière dans ses bras */
+  .femmes.femmes-accueil .eclat.e3 { animation: sc-eclat 0.8s 3.4s ease-out both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .lum-1 { animation: sc-lum-1 0.7s 3.6s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .lum-2 { animation: sc-lum-2 0.7s 3.6s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .f4 .lum-3 { animation: sc-lum-3 0.7s 3.6s linear both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .halo { animation: sc-apparait 1s 4.3s ease-out both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .toi { animation: up 0.5s 1.6s ease-out both; }
+
+  /* Envol de feuilles */
+  .femmes.femmes-accueil .feuille-vol { animation: sc-envol 1.8s ease-out both; animation-timeline: auto; animation-range: normal; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(1) { animation-delay: 4.50s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(2) { animation-delay: 4.58s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(3) { animation-delay: 4.66s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(4) { animation-delay: 4.74s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(5) { animation-delay: 4.82s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(6) { animation-delay: 4.90s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(7) { animation-delay: 4.98s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(8) { animation-delay: 5.06s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(9) { animation-delay: 5.14s; }
+  .femmes.femmes-accueil .feuille-vol:nth-child(10) { animation-delay: 5.22s; }
+}
+
+@keyframes acc-leve-d { from { rotate: 35deg; } to { rotate: -35deg; } }
+@keyframes acc-leve-g { from { rotate: -35deg; } to { rotate: 35deg; } }
+@keyframes bv-mot { from { opacity: 0; translate: 0 16px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes bv-carte {
+  from { opacity: 0; transform: perspective(900px) rotateX(55deg) translateY(30px) scale(0.92); }
+  to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0) scale(1); }
+}
+@keyframes bv-reflet { 0% { translate: -120% 0; } 25%, 100% { translate: 120% 0; } }
+@keyframes bv-etape { from { opacity: 0; translate: -14px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes bv-coche { from { scale: 0.4; } to { scale: 1; } }
+
+
+/* ===== Toasts du formulaire ===== */
+.tt-zone {
+  position: fixed; z-index: 1000; top: 14px; left: 50%; translate: -50% 0;
+  width: min(420px, calc(100vw - 24px));
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.tt {
+  position: relative; overflow: hidden; pointer-events: auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 10px 12px 14px; border-radius: 14px;
+  background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-left: 4px solid var(--wa);
+  box-shadow: 0 14px 34px -12px rgba(58, 0, 78, 0.35);
+}
+.tt-err { border-left-color: var(--err); }
+.tt-info { border-left-color: var(--vio); }
+.tt-symbole { flex: none; display: grid; place-items: center; color: var(--wa); }
+.tt-err .tt-symbole { color: var(--err); }
+.tt-info .tt-symbole { color: var(--vio); }
+.tt-symbole svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tt-texte { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.tt-texte strong { display: block; font-size: 14.5px; color: var(--deep); }
+.tt-texte span { color: var(--mut); }
+.tt-action {
+  flex: none; border: 0; border-radius: var(--r-pill); padding: 7px 12px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600; background: var(--soft); color: var(--vio);
+}
+.tt-action:hover { background: var(--vio); color: #fff; }
+.tt-fermer {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--mut); cursor: pointer;
+}
+.tt-fermer:hover { background: var(--soft); color: var(--ink); }
+.tt-action:focus-visible, .tt-fermer:focus-visible { outline: none; box-shadow: var(--focus); }
+.tt-barre { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; opacity: 0.25; transform-origin: left; color: var(--wa); }
+.tt-err .tt-barre { color: var(--err); }
+.tt-info .tt-barre { color: var(--vio); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tt { animation: tt-entre 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+  .tt-err { animation: tt-entre 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both, tt-secoue 0.4s 0.35s ease-in-out; }
+  .tt-sortie { animation: tt-sort 0.25s ease-in both; }
+  .tt-coche { stroke-dasharray: 16; stroke-dashoffset: 16; animation: dr 0.4s 0.25s ease-out forwards; }
+  .tt-barre { animation: tt-temps var(--duree, 4s) linear both; }
+}
+@keyframes tt-entre { from { opacity: 0; translate: 0 -24px; scale: 0.94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes tt-sort { to { opacity: 0; translate: 0 -12px; scale: 0.96; } }
+@keyframes tt-secoue { 25% { translate: -5px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+@keyframes tt-temps { from { scale: 1 1; } to { scale: 0 1; } }
+
+
+/* ===================== Corrections responsive ===================== */
+
+/* Libellés des champs : jamais sur deux lignes ni hors du champ */
+.field label { right: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Petits écrans */
+@media (max-width: 480px) {
+  /* Récapitulatif : le libellé au-dessus de la réponse */
+  .recap div { grid-template-columns: 1fr; gap: 2px; }
+  .recap dt { font-size: 13px; }
+  /* Étapes du haut : texte un peu plus petit pour tenir sur une ligne */
+  .steps { padding: 14px 12px 0; font-size: 12px; }
+  /* Boutons Retour / Envoyer */
+  .actions .btn { padding-inline: 14px; }
+  /* Laisse de la place sous le bas de page pour la bulle du chatbot */
+  .footer { padding-bottom: 92px; }
+}
+
+/* Toasts : boutons assez grands pour le doigt */
+.tt-fermer { width: 40px; height: 40px; }
+.tt-action { min-height: 40px; }
+@media (max-width: 480px) {
+  /* Le bouton d'action passe sous le texte au lieu d'écraser le message */
+  .tt { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; row-gap: 6px; }
+  .tt-symbole { grid-row: 1; grid-column: 1; }
+  .tt-texte { grid-row: 1; grid-column: 2; }
+  .tt-fermer { grid-row: 1; grid-column: 3; }
+  .tt-action { grid-row: 2; grid-column: 2; justify-self: start; }
+}
+
+/* Téléphone à l'horizontale : la scène tient dans la hauteur de l'écran */
+@media (prefers-reduced-motion: no-preference) and (orientation: landscape) and (max-height: 500px) {
+  @supports (animation-timeline: view()) {
+    .scene-sticky { padding: 10px 20px 8px; }
+    .scene .hero-logo { display: none; }
+    .scene h1 { font-size: 30px; margin: 0; }
+    .scene .hero-contenu .signature { margin: 0; }
+    .scene .hero-contenu { position: relative; }
+    .scene .hero-efface { position: absolute; left: 0; right: 0; top: 100%; }
+    .scene .femmes { width: min(600px, 100%, 92svh); margin-top: 0; }
+    .scene .scene-devise { font-size: 24px; margin-top: 0; }
+  }
+}
+/* Lien "Faire défiler" : zone de tap plus haute */
+.scene-indice { min-height: 44px; padding-inline: 12px; }

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.log
+
+# Secrets : ne jamais committer
+.env
+.env.*
+!.env.example
+
+# Exports de membres
+*.csv
+.neon
