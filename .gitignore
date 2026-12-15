@@ -12,3 +12,5 @@ out/
 # Exports de membres
 *.csv
 .neon
+
+.vercel

@@ -1,0 +1,9 @@
+# Fichiers à ne jamais envoyer à Vercel
+.env
+.env.*
+!.env.example
+.neon
+secrets/
+*.csv
+node_modules/
+.next/
