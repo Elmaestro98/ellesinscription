@@ -53,10 +53,14 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
       <div className="adm-top-actions">
         <BoutonNotifications clePublique={clePublique} />
         <button type="button" className="adm-btn" onClick={exporter} disabled={export_}>
-          <Icone nom="telecharger" taille={16} /> {export_ ? "Export…" : "Export CSV"}
+          <Icone nom="telecharger" taille={16} />{" "}
+          {export_ ? "Export…" : (<>Export<span className="txt-long">&nbsp;CSV</span></>)}
         </button>
         <form action={deconnexion}>
-          <button className="adm-btn" type="submit">Se déconnecter</button>
+          <button className="adm-btn" type="submit" aria-label="Se déconnecter">
+            <span className="txt-long">Se déconnecter</span>
+            <span className="txt-court" aria-hidden="true">Quitter</span>
+          </button>
         </form>
       </div>
     </>
