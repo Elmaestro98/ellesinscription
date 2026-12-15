@@ -330,6 +330,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
    69-86 mains levées, aube                  74-96 envol de feuilles
    80-93 devise mot par mot                  89-99 compteur de membres */
 
+/* --st / --sr : réglages lus par le secours JavaScript ; non hérités par les éléments enfants */
+@property --st { syntax: "*"; inherits: false; }
+@property --sr { syntax: "*"; inherits: false; }
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
 
 .scene-sticky {
@@ -360,13 +363,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scroll-progress { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  /* animé si html.scrub (natif ou secours JS) */
     /* La scène reste à l'écran pendant qu'on défile */
-    .scene {
+    :where(html.scrub) .scene {
       height: 270vh; padding: 0; overflow: clip;
       view-timeline: --scene block;
     }
-    .scene-sticky {
+    :where(html.scrub) .scene-sticky {
       position: sticky; top: 0;
       height: 100vh; height: 100svh;
       justify-content: safe center;
@@ -378,141 +381,141 @@ button, input, select, textarea { font: inherit; color: inherit; }
         #3a004e;
       background-size: 170% 170%, 170% 170%, auto;
       animation: sc-fond linear both;
-      animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
+      animation-timeline: --scene; --st: scene;
+      animation-range: contain 0% contain 100%; --sr: 0 100;
     }
     /* L'aube qui se lève derrière le groupe */
-    .scene-sticky::before {
+    :where(html.scrub) .scene-sticky::before {
       content: ""; position: absolute; z-index: 0; pointer-events: none;
       left: -20%; right: -20%; bottom: -25%; height: 85%;
       background: radial-gradient(50% 60% at 50% 100%, rgba(255, 190, 110, 0.85), rgba(216, 107, 232, 0.5) 40%, transparent 72%);
       animation: sc-aube linear both;
-      animation-timeline: --scene;
-      animation-range: contain 30% contain 95%;
+      animation-timeline: --scene; --st: scene;
+      animation-range: contain 30% contain 95%; --sr: 30 95;
     }
-    .scene .hero-logo { height: clamp(52px, 9svh, 96px); margin-bottom: 6px; }
-    .scene .femmes { width: min(600px, 100%, 62svh); margin-top: 6px; }
-    .scene .scene-devise { margin-top: 4px; }
+    :where(html.scrub) .scene .hero-logo { height: clamp(52px, 9svh, 96px); margin-bottom: 6px; }
+    :where(html.scrub) .scene .femmes { width: min(600px, 100%, 62svh); margin-top: 6px; }
+    :where(html.scrub) .scene .scene-devise { margin-top: 4px; }
 
     /* Barre de progression en haut de l'écran */
-    .scroll-progress {
+    :where(html.scrub) .scroll-progress {
       display: block;
       position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70;
       background: var(--grad);
       transform-origin: left; transform: scaleX(0);
       animation: sc-progress linear both;
-      animation-timeline: scroll(root);
+      animation-timeline: scroll(root); --st: root;
     }
 
     /* Indice "Faire défiler" */
-    .scene-indice {
+    :where(html.scrub) .scene-indice {
       display: inline-flex; align-items: center; gap: 6px; z-index: 1;
       position: absolute; bottom: 18px; left: 50%; translate: -50% 0;
       color: #f0c7f8; font-size: 13px; font-weight: 600; text-decoration: none;
       padding: 8px 14px; border-radius: var(--r-pill);
       animation: sc-fondu linear both, sc-rebond 1.6s ease-in-out infinite;
-      animation-timeline: --scene, auto;
-      animation-range: contain 0% contain 6%, normal;
+      animation-timeline: --scene, auto; --st: scene, auto;
+      animation-range: contain 0% contain 6%, normal; --sr: 0 6, none;
     }
-    .scene-indice:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
+    :where(html.scrub) .scene-indice:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5); }
 
-    /* Le titre se fait discret, le texte d'introduction s'efface */
-    .hero-contenu { transform-origin: 50% 0; animation: sc-titre linear both; animation-timeline: --scene; animation-range: contain 0% contain 25%; }
-    .hero-efface { animation: sc-disparait linear both; animation-timeline: --scene; animation-range: contain 0% contain 12%; }
+    /* Le titre se fait discret, :where(html.scrub) le texte d'introduction s'efface */
+    :where(html.scrub) .hero-contenu { transform-origin: 50% 0; animation: sc-titre linear both; animation-timeline: --scene; --st: scene; animation-range: contain 0% contain 25%; --sr: 0 25; }
+    :where(html.scrub) .hero-efface { animation: sc-disparait linear both; animation-timeline: --scene; --st: scene; animation-range: contain 0% contain 12%; --sr: 0 12; }
 
     /* Caméra : la scène se rapproche quand elles se rejoignent */
-    .scene .femmes { transform-origin: 50% 85%; animation: sc-camera linear both; animation-timeline: --scene; animation-range: contain 40% contain 80%; }
+    :where(html.scrub) .scene .femmes { transform-origin: 50% 85%; animation: sc-camera linear both; animation-timeline: --scene; --st: scene; animation-range: contain 40% contain 80%; --sr: 40 80; }
 
-    /* Arrivées : d'abord la femme du centre, puis deux, puis deux */
-    .femmes .marche { animation-timeline: --scene; }
-    .femmes .marche.f2 { animation: sc-apparition linear both; animation-timeline: --scene; animation-range: contain 4% contain 18%; }
-    .femmes .marche.f0 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f0 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f0 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f0 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f0 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .marche.f1 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f1 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f1 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f1 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f1 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .marche.f3 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f3 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f3 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f3 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .f3 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 14% contain 34%; }
-    .femmes .marche.f4 { animation: sc-marche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f4 .penche { animation: sc-penche linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f4 .robe { animation: sc-robe linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f4 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
-    .femmes .f4 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; animation-range: contain 26% contain 48%; }
+    /* Arrivées : d'abord la femme du centre, :where(html.scrub) puis deux, :where(html.scrub) puis deux */
+    :where(html.scrub) .femmes .marche { animation-timeline: --scene; --st: scene; }
+    :where(html.scrub) .femmes .marche.f2 { animation: sc-apparition linear both; animation-timeline: --scene; --st: scene; animation-range: contain 4% contain 18%; --sr: 4 18; }
+    :where(html.scrub) .femmes .marche.f0 { animation: sc-marche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f0 .penche { animation: sc-penche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f0 .robe { animation: sc-robe linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f0 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f0 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .marche.f1 { animation: sc-marche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f1 .penche { animation: sc-penche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f1 .robe { animation: sc-robe linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f1 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f1 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .marche.f3 { animation: sc-marche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f3 .penche { animation: sc-penche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f3 .robe { animation: sc-robe linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f3 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .f3 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; --st: scene; animation-range: contain 14% contain 34%; --sr: 14 34; }
+    :where(html.scrub) .femmes .marche.f4 { animation: sc-marche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f4 .penche { animation: sc-penche linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f4 .robe { animation: sc-robe linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f4 .pied-g { animation: sc-pied-g linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
+    :where(html.scrub) .femmes .f4 .pied-d { animation: sc-pied-d linear both; animation-timeline: --scene; --st: scene; animation-range: contain 26% contain 48%; --sr: 26 48; }
 
-    /* Elles se tendent la main, puis lèvent les mains ensemble */
-    .femmes .bras-d { animation: sc-bras-d linear both; animation-timeline: --scene; animation-range: contain 48% contain 86%; }
-    .femmes .bras-g { animation: sc-bras-g linear both; animation-timeline: --scene; animation-range: contain 48% contain 86%; }
-    .femmes .saut { animation: sc-saut linear both; animation-timeline: --scene; animation-range: contain 70% contain 88%; }
+    /* Elles se tendent la main, :where(html.scrub) puis lèvent les mains ensemble */
+    :where(html.scrub) .femmes .bras-d { animation: sc-bras-d linear both; animation-timeline: --scene; --st: scene; animation-range: contain 48% contain 86%; --sr: 48 86; }
+    :where(html.scrub) .femmes .bras-g { animation: sc-bras-g linear both; animation-timeline: --scene; --st: scene; animation-range: contain 48% contain 86%; --sr: 48 86; }
+    :where(html.scrub) .femmes .saut { animation: sc-saut linear both; animation-timeline: --scene; --st: scene; animation-range: contain 70% contain 88%; --sr: 70 88; }
 
-    /* Éclats quand les mains se touchent, puis halo */
-    .femmes .eclat { animation: sc-eclat linear both; animation-timeline: --scene; animation-range: contain 57% contain 67%; }
-    .femmes .halo { animation: sc-apparait linear both; animation-timeline: --scene; animation-range: contain 66% contain 88%; }
+    /* Éclats quand les mains se touchent, :where(html.scrub) puis halo */
+    :where(html.scrub) .femmes .eclat { animation: sc-eclat linear both; animation-timeline: --scene; --st: scene; animation-range: contain 57% contain 67%; --sr: 57 67; }
+    :where(html.scrub) .femmes .halo { animation: sc-apparait linear both; animation-timeline: --scene; --st: scene; animation-range: contain 66% contain 88%; --sr: 66 88; }
 
     /* Fil de lumière : traverse les bras de gauche à droite */
-    .femmes .f0 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
-    .femmes .f0 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
-    .femmes .f0 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 58.0% contain 61.6%; }
-    .femmes .f1 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
-    .femmes .f1 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
-    .femmes .f1 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 60.6% contain 64.2%; }
-    .femmes .f2 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
-    .femmes .f2 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
-    .femmes .f2 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 63.2% contain 66.8%; }
-    .femmes .f3 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
-    .femmes .f3 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
-    .femmes .f3 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 65.8% contain 69.4%; }
-    .femmes .f4 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
-    .femmes .f4 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
-    .femmes .f4 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; animation-range: contain 68.4% contain 72.0%; }
+    :where(html.scrub) .femmes .f0 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 58.0% contain 61.6%; --sr: 58.0 61.6; }
+    :where(html.scrub) .femmes .f0 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 58.0% contain 61.6%; --sr: 58.0 61.6; }
+    :where(html.scrub) .femmes .f0 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 58.0% contain 61.6%; --sr: 58.0 61.6; }
+    :where(html.scrub) .femmes .f1 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 60.6% contain 64.2%; --sr: 60.6 64.2; }
+    :where(html.scrub) .femmes .f1 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 60.6% contain 64.2%; --sr: 60.6 64.2; }
+    :where(html.scrub) .femmes .f1 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 60.6% contain 64.2%; --sr: 60.6 64.2; }
+    :where(html.scrub) .femmes .f2 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 63.2% contain 66.8%; --sr: 63.2 66.8; }
+    :where(html.scrub) .femmes .f2 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 63.2% contain 66.8%; --sr: 63.2 66.8; }
+    :where(html.scrub) .femmes .f2 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 63.2% contain 66.8%; --sr: 63.2 66.8; }
+    :where(html.scrub) .femmes .f3 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 65.8% contain 69.4%; --sr: 65.8 69.4; }
+    :where(html.scrub) .femmes .f3 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 65.8% contain 69.4%; --sr: 65.8 69.4; }
+    :where(html.scrub) .femmes .f3 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 65.8% contain 69.4%; --sr: 65.8 69.4; }
+    :where(html.scrub) .femmes .f4 .lum-1 { animation: sc-lum-1 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 68.4% contain 72.0%; --sr: 68.4 72.0; }
+    :where(html.scrub) .femmes .f4 .lum-2 { animation: sc-lum-2 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 68.4% contain 72.0%; --sr: 68.4 72.0; }
+    :where(html.scrub) .femmes .f4 .lum-3 { animation: sc-lum-3 linear both; animation-timeline: --scene; --st: scene; animation-range: contain 68.4% contain 72.0%; --sr: 68.4 72.0; }
 
     /* Envol de feuilles */
-    .femmes .feuille-vol { animation: sc-envol linear both; animation-timeline: --scene; }
-    .femmes .feuille-vol:nth-child(1) { animation-range: contain 74.0% contain 86.0%; }
-    .femmes .feuille-vol:nth-child(2) { animation-range: contain 75.2% contain 87.0%; }
-    .femmes .feuille-vol:nth-child(3) { animation-range: contain 76.4% contain 88.0%; }
-    .femmes .feuille-vol:nth-child(4) { animation-range: contain 77.6% contain 89.0%; }
-    .femmes .feuille-vol:nth-child(5) { animation-range: contain 78.8% contain 90.0%; }
-    .femmes .feuille-vol:nth-child(6) { animation-range: contain 80.0% contain 91.0%; }
-    .femmes .feuille-vol:nth-child(7) { animation-range: contain 81.2% contain 92.0%; }
-    .femmes .feuille-vol:nth-child(8) { animation-range: contain 82.4% contain 93.0%; }
-    .femmes .feuille-vol:nth-child(9) { animation-range: contain 83.6% contain 94.0%; }
-    .femmes .feuille-vol:nth-child(10) { animation-range: contain 84.8% contain 95.0%; }
+    :where(html.scrub) .femmes .feuille-vol { animation: sc-envol linear both; animation-timeline: --scene; --st: scene; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(1) { animation-range: contain 74.0% contain 86.0%; --sr: 74.0 86.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(2) { animation-range: contain 75.2% contain 87.0%; --sr: 75.2 87.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(3) { animation-range: contain 76.4% contain 88.0%; --sr: 76.4 88.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(4) { animation-range: contain 77.6% contain 89.0%; --sr: 77.6 89.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(5) { animation-range: contain 78.8% contain 90.0%; --sr: 78.8 90.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(6) { animation-range: contain 80.0% contain 91.0%; --sr: 80.0 91.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(7) { animation-range: contain 81.2% contain 92.0%; --sr: 81.2 92.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(8) { animation-range: contain 82.4% contain 93.0%; --sr: 82.4 93.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(9) { animation-range: contain 83.6% contain 94.0%; --sr: 83.6 94.0; }
+    :where(html.scrub) .femmes .feuille-vol:nth-child(10) { animation-range: contain 84.8% contain 95.0%; --sr: 84.8 95.0; }
 
-    /* La devise, mot par mot */
-    .scene-devise .mot { animation: sc-mot linear both; animation-timeline: --scene; }
-    .scene-devise .mot-1 { animation-range: contain 80% contain 85%; }
-    .scene-devise .mot-2 { animation-range: contain 84% contain 89%; }
-    .scene-devise .mot-3 { animation-range: contain 88% contain 93%; }
+    /* La devise, :where(html.scrub) mot par mot */
+    :where(html.scrub) .scene-devise .mot { animation: sc-mot linear both; animation-timeline: --scene; --st: scene; }
+    :where(html.scrub) .scene-devise .mot-1 { animation-range: contain 80% contain 85%; --sr: 80 85; }
+    :where(html.scrub) .scene-devise .mot-2 { animation-range: contain 84% contain 89%; --sr: 84 89; }
+    :where(html.scrub) .scene-devise .mot-3 { animation-range: contain 88% contain 93%; --sr: 88 93; }
 
     /* Compteur de membres qui compte au rythme du défilement */
-    .compteur { animation: sc-apparait linear both; animation-timeline: --scene; animation-range: contain 89% contain 93%; }
-    .compteur-txt { display: none; }
-    .compteur-n { counter-reset: n var(--n); }
-    .compteur-n::after { content: counter(n); }
-    .compteur-n { animation: sc-compte linear both; animation-timeline: --scene; animation-range: contain 89% contain 99%; }
+    :where(html.scrub) .compteur { animation: sc-apparait linear both; animation-timeline: --scene; --st: scene; animation-range: contain 89% contain 93%; --sr: 89 93; }
+    :where(html.scrub) .compteur-txt { display: none; }
+    :where(html.scrub) .compteur-n { counter-reset: n var(--n); }
+    :where(html.scrub) .compteur-n::after { content: counter(n); }
+    :where(html.scrub) .compteur-n { animation: sc-compte linear both; animation-timeline: --scene; --st: scene; animation-range: contain 89% contain 99%; --sr: 89 99; }
 
     /* Feuilles décoratives : parallaxe (s'ajoute au flottement) */
-    .scene .leaf {
+    :where(html.scrub) .scene .leaf {
       animation: fl 9s ease-in-out infinite, sc-feuille linear both;
-      animation-timeline: auto, --scene;
-      animation-range: normal, contain 0% contain 100%;
+      animation-timeline: auto, --scene; --st: auto, scene;
+      animation-range: normal, contain 0% contain 100%; --sr: none, 0 100;
     }
-    .scene .leaf.l1 { --dx: -40px; --dy: 220px; --rot: 70deg; }
-    .scene .leaf.l2 { --dx: 60px; --dy: -200px; --rot: -60deg; animation-delay: -3s, 0s; }
-    .scene .leaf.l3 { --dx: -80px; --dy: 260px; --rot: 110deg; animation-delay: -6s, 0s; }
+    :where(html.scrub) .scene .leaf.l1 { --dx: -40px; --dy: 220px; --rot: 70deg; }
+    :where(html.scrub) .scene .leaf.l2 { --dx: 60px; --dy: -200px; --rot: -60deg; animation-delay: -3s, 0s; }
+    :where(html.scrub) .scene .leaf.l3 { --dx: -80px; --dy: 260px; --rot: 110deg; animation-delay: -6s, 0s; }
 
     /* La carte du formulaire monte à sa place */
-    .scene + .wrap { margin-top: 0; }
-    #formulaire { animation: sc-carte linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  }
+    :where(html.scrub) .scene + .wrap { margin-top: 0; }
+    :where(html.scrub) #formulaire { animation: sc-carte linear both; animation-timeline: view(); --st: view; animation-range: entry 0% entry 70%; --sr: 0 70; }
+  
 }
 
 @keyframes sc-progress { to { transform: scaleX(1); } }
@@ -831,16 +834,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Téléphone à l'horizontale : la scène tient dans la hauteur de l'écran */
 @media (prefers-reduced-motion: no-preference) and (orientation: landscape) and (max-height: 500px) {
-  @supports (animation-timeline: view()) {
-    .scene-sticky { padding: 10px 20px 8px; }
-    .scene .hero-logo { display: none; }
-    .scene h1 { font-size: 30px; margin: 0; }
-    .scene .hero-contenu .signature { margin: 0; }
-    .scene .hero-contenu { position: relative; }
-    .scene .hero-efface { position: absolute; left: 0; right: 0; top: 100%; }
-    .scene .femmes { width: min(600px, 100%, 92svh); margin-top: 0; }
-    .scene .scene-devise { font-size: 24px; margin-top: 0; }
-  }
+  /* animé si html.scrub (natif ou secours JS) */
+    :where(html.scrub) .scene-sticky { padding: 10px 20px 8px; }
+    :where(html.scrub) .scene .hero-logo { display: none; }
+    :where(html.scrub) .scene h1 { font-size: 30px; margin: 0; }
+    :where(html.scrub) .scene .hero-contenu .signature { margin: 0; }
+    :where(html.scrub) .scene .hero-contenu { position: relative; }
+    :where(html.scrub) .scene .hero-efface { position: absolute; left: 0; right: 0; top: 100%; }
+    :where(html.scrub) .scene .femmes { width: min(600px, 100%, 92svh); margin-top: 0; }
+    :where(html.scrub) .scene .scene-devise { font-size: 24px; margin-top: 0; }
+  
 }
 /* Lien "Faire défiler" : zone de tap plus haute */
 .scene-indice { min-height: 44px; padding-inline: 12px; }
+
+/* Secours défilement (navigateurs sans "animation-timeline", ex. Safari iPhone) :
+   les animations de la scène sont pilotées par src/app/ScrubSecours.js */
+:where(html.scrub-js) :is(.scene, .scene *, .scroll-progress, #formulaire),
+:where(html.scrub-js) .scene-sticky::before { animation-timeline: auto !important; }

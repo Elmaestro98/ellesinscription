@@ -7,6 +7,7 @@ import Femmes from "./Femmes";
 import Reseaux from "./Reseaux";
 import Bienvenue from "./Bienvenue";
 import Toasts, { useToasts } from "./Toasts";
+import ScrubSecours from "./ScrubSecours";
 
 /* ====== Listes modifiables (stockées en texte, pas de migration nécessaire) ====== */
 const TRANCHES_AGE = ["18 – 24 ans", "25 – 34 ans", "35 – 44 ans", "45 – 54 ans", "55 ans et plus"];
@@ -282,6 +283,7 @@ export default function Adhesion({ membres = null }) {
   return (
     <main>
       <Toasts toasts={toasts} fermer={fermer} />
+      <ScrubSecours />
       <div className="scroll-progress" aria-hidden="true" />
       <header className="hero scene">
         <div className="scene-sticky">
