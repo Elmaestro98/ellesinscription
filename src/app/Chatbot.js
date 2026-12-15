@@ -109,7 +109,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
       if (Array.isArray(m) && m.length > 1) {
         setNonLu(false);
         if (mode === "page") {
-          annoncer("Ta discussion avec l'assistante est toujours là.", {
+          annoncer("Ta discussion avec Dokhé est toujours là.", {
             type: "info",
             titre: "Discussion reprise",
             duree: 7000,
@@ -224,12 +224,12 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
     <section
       className={`cb-fenetre ${mode === "page" ? "cb-page" : "cb-bulle-fen"}`}
       role={mode === "bulle" ? "dialog" : undefined}
-      aria-label="Discussion avec l'assistante Elles"
+      aria-label="Discussion avec Dokhé, l'assistante Elles"
     >
       <header className="cb-tete">
         <img src="/logo-blanc.png" alt="" />
         <div>
-          <strong>Assistante Elles</strong>
+          <strong>Dokhé</strong>
           <span><i className="cb-point" aria-hidden="true" /> En ligne · répond tout de suite</span>
         </div>
         <button type="button" className="cb-icone" onClick={() => recommencer()} title="Recommencer" aria-label="Recommencer la discussion"><Icone nom="recommencer" /></button>
@@ -245,7 +245,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
           </div>
         ))}
         {ecrit && (
-          <div className="cb-msg bot cb-ecrit" aria-label="L'assistante écrit">
+          <div className="cb-msg bot cb-ecrit" aria-label="Dokhé écrit">
             <span /><span /><span />
           </div>
         )}
@@ -292,7 +292,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
         <div className="cb-teaser" role="status">
           <button type="button" className="cb-teaser-txt" onClick={ouvrir}>
             Des questions sur Elles ?<br />
-            <span>Notre assistante te répond.</span>
+            <span>Dokhé, notre assistante, te répond.</span>
           </button>
           <button
             type="button"
@@ -311,7 +311,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
         type="button"
         className={`cb-lanceur${ouvert ? " ouvert" : ""}`}
         onClick={() => (ouvert ? setOuvert(false) : ouvrir())}
-        aria-label={ouvert ? "Fermer l'assistante" : "Ouvrir l'assistante Elles"}
+        aria-label={ouvert ? "Fermer la discussion avec Dokhé" : "Ouvrir la discussion avec Dokhé"}
         aria-expanded={ouvert}
       >
         {ouvert ? <Icone nom="fermer" taille={26} className="cb-x" /> : <img src="/logo-blanc.png" alt="" />}

@@ -26,7 +26,7 @@
 ## [accueil]
 suite: C'est quoi Elles ?, Qui peut rejoindre ?, Quelles sont les activités ?, Comment s'inscrire ?
 
-Bonjour, je suis **l'assistante d'Elles**, le club féminin.
+Bonjour, je suis **Dokhé**, l'assistante d'Elles, le club féminin.
 Pose-moi toutes tes questions sur le club, ou choisis-en une ci-dessous.
 
 ## [incompris]

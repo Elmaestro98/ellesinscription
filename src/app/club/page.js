@@ -7,7 +7,7 @@ import { chargerFiche } from "@/lib/fiche";
 
 export const metadata = {
   title: "Elles · Découvrir le club",
-  description: "Pose toutes tes questions sur le club féminin Elles à notre assistante.",
+  description: "Pose toutes tes questions sur le club féminin Elles à Dokhé, notre assistante.",
 };
 
 export default function ClubPage() {
@@ -23,7 +23,7 @@ export default function ClubPage() {
           Découvre <em>Elles</em>
         </h1>
         <p className="signature">Club féminin</p>
-        <p className="lead">Pose toutes tes questions à notre assistante, elle te répond tout de suite.</p>
+        <p className="lead">Pose toutes tes questions à Dokhé, notre assistante : elle te répond tout de suite.</p>
       </header>
 
       <div className="wrap">

@@ -86,7 +86,7 @@ export function ZoneToasts({ accueil, veilleConnexion = false }) {
   useEffect(() => {
     if (!veilleConnexion) return;
     const horsLigne = () =>
-      notifier("L'assistante répond quand même, mais WhatsApp et les liens ne marcheront pas.", {
+      notifier("Dokhé répond quand même, mais WhatsApp et les liens ne marcheront pas.", {
         type: "err",
         titre: "Pas de connexion internet",
         duree: 8000,

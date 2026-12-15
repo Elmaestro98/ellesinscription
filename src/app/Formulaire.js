@@ -302,7 +302,7 @@ export default function Adhesion({ membres = null }) {
                 parti !
               </p>
               <a className="hero-lien" href="/club">
-                Découvrir le club avec notre assistante <Icone nom="droite" taille={16} />
+                Découvrir le club avec Dokhé <Icone nom="droite" taille={16} />
               </a>
             </div>
           </div>
