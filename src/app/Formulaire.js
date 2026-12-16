@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { normalizePhone, formatPhone } from "@/lib/phone";
+import { TRANCHES_AGE } from "@/lib/tranches";
 import Icone from "./Icone";
 import Femmes from "./Femmes";
 import Reseaux from "./Reseaux";
@@ -10,13 +11,6 @@ import Toasts, { useToasts } from "./Toasts";
 import ScrubSecours from "./ScrubSecours";
 
 /* ====== Listes modifiables (stockées en texte, pas de migration nécessaire) ====== */
-const TRANCHES_AGE = [
-  "18 – 24 ans",
-  "25 – 34 ans",
-  "35 – 44 ans",
-  "45 – 54 ans",
-  "55 ans et plus",
-];
 const STATUTS = [
   "Étudiante",
   "Entrepreneure",
@@ -206,7 +200,10 @@ export default function Adhesion({ membres = null }) {
     try {
       const b = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
       if (b && typeof b === "object") {
-        setF({ ...VIDE, ...b.f, site: "" });
+        const repris = { ...VIDE, ...b.f, site: "" };
+        // Une tranche d'âge qui n'est plus proposée doit être choisie à nouveau
+        if (!TRANCHES_AGE.includes(repris.trancheAge)) repris.trancheAge = "";
+        setF(repris);
         if (Number.isInteger(b.etape))
           setEtape(Math.min(Math.max(b.etape, 0), 3));
         if (b.f?.prenom || b.etape > 0) {

@@ -50,7 +50,7 @@ mots-clés: qui peut, rejoindre, adherer, devenir membre, condition, conditions,
 suite: Comment s'inscrire ?
 
 Le club est ouvert à **toutes les femmes, partout au Sénégal**, quelle que soit votre ville ou votre situation : étudiante, entrepreneure, salariée, femme au foyer…
-[À COMPLÉTER : âge minimum (le formulaire commence à 18 ans), autres conditions éventuelles]
+[À COMPLÉTER : âge minimum (le formulaire commence à 35 ans), autres conditions éventuelles]
 
 ## Quelles sont les activités ?
 mots-clés: activite, activites, faire, programme, atelier, ateliers, formation, formations, sport, bien etre, culture, sortie, sorties, reseau, networking, solidarite, theme, themes

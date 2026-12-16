@@ -4,6 +4,7 @@ import { z } from "zod";
 import { query, normalizePhone } from "@/lib/db";
 import { essai, ipDepuis } from "@/lib/limite";
 import { annoncerInscription } from "@/lib/push";
+import { TRANCHES_AGE } from "@/lib/tranches";
 
 const TAILLE_MAX = 10_000; // 10 Ko : largement assez pour une adhésion
 
@@ -27,7 +28,9 @@ const Adhesion = z.object({
     }
     return n;
   }),
-  trancheAge: texte(30),
+  trancheAge: z.string().refine((v) => TRANCHES_AGE.includes(v), {
+    message: "Choisissez une tranche d'âge proposée (à partir de 35 ans).",
+  }),
   ville: texte(80),
   statut: texte(60),
   activite: optionnel(120),
