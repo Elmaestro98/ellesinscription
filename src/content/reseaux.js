@@ -20,3 +20,13 @@ const DOMAINES = {
 export function reseauxActifs() {
   return RESEAUX.filter((r) => DOMAINES[r.id]?.test(String(r.url).trim()));
 }
+
+// GROUPE WHATSAPP DU CLUB : lien d'invitation ajouté au message de partage
+// (écran de bienvenue, bouton pour inviter une amie). Laisser "" pour ne pas l'afficher.
+export const GROUPE_WHATSAPP = "https://chat.whatsapp.com/HPlLtn6d9IcGcUlm3eTcJi";
+
+/** Le lien du groupe WhatsApp s'il est valide, sinon null. */
+export function lienGroupeWhatsApp() {
+  const u = String(GROUPE_WHATSAPP).trim();
+  return /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(u) ? u : null;
+}

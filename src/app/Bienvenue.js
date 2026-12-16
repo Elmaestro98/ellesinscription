@@ -5,6 +5,7 @@ import { useState } from "react";
 import Femmes from "./Femmes";
 import Reseaux from "./Reseaux";
 import Icone from "./Icone";
+import { lienGroupeWhatsApp } from "@/content/reseaux";
 
 function moisAnnee() {
   return new Date().toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "Africa/Dakar" });
@@ -21,10 +22,14 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
 
   async function inviter() {
     const url = window.location.origin;
-    const texte = `Je viens de rejoindre Elles, un club ouvert à toutes les femmes à partir de 35 ans au Sénégal. Rejoignez-nous : ${url}`;
+    const groupe = lienGroupeWhatsApp();
+    const texte =
+      `Je viens de rejoindre Elles, un club ouvert à toutes les femmes à partir de 35 ans au Sénégal.\n\n` +
+      `Inscrivez-vous ici : ${url}` +
+      (groupe ? `\nEt rejoignez notre groupe WhatsApp : ${groupe}` : "");
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Elles · Club féminin", text: texte, url });
+        await navigator.share({ title: "Elles · Club féminin", text: texte });
         return;
       }
     } catch (e) {
