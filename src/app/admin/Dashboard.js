@@ -8,11 +8,19 @@ import { formatPhone } from "@/lib/phone";
 import { majEtat, supprimerMembre, restaurerMembre } from "./actions";
 import Icone from "../Icone";
 import { annoncer } from "../Toasts";
+import { lienGroupeWhatsApp } from "@/content/reseaux";
 
 const ACTUALISATION = 30_000; // toutes les 30 secondes
 
-const WHATSAPP_BIENVENUE = (prenom) =>
-  `Bonjour ${prenom}, ici l'équipe Elles. Merci pour votre inscription au club, nous sommes ravies de vous accueillir. Ensemble, plus fortes !`;
+// Message envoyé à une nouvelle membre, suivi du lien du groupe WhatsApp du club
+// (réglé dans src/content/reseaux.js).
+const WHATSAPP_BIENVENUE = (prenom) => {
+  const groupe = lienGroupeWhatsApp();
+  return (
+    `Bonjour ${prenom}, ici l'équipe Elles. Merci pour votre inscription au club, nous sommes ravies de vous accueillir. Ensemble, plus fortes !` +
+    (groupe ? `\n\nRejoignez notre groupe WhatsApp : ${groupe}` : "")
+  );
+};
 
 /* ---------- Petits utilitaires ---------- */
 const simplifier = (s) =>
