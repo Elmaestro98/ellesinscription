@@ -1,7 +1,7 @@
 // Tableau de bord des membres (protégé par proxy.js).
 // Le serveur lit la base ; la partie interactive est dans Dashboard.js.
 import { redirect } from "next/navigation";
-import { query, assurerColonneRegion } from "@/lib/db";
+import { query, assurerColonnes } from "@/lib/db";
 import { estConnectee } from "@/lib/auth";
 import { ETATS } from "@/lib/etats";
 import { deconnexion } from "./login/actions";
@@ -31,10 +31,10 @@ export default async function AdminPage({ searchParams }) {
   let total = 0;
 
   try {
-    await assurerColonneRegion();
+    await assurerColonnes();
     const [liste, compte] = await Promise.all([
       query(
-        `SELECT id, prenom, nom, telephone, tranche_age, ville, region, statut, activite,
+        `SELECT id, prenom, nom, telephone, tranche_age, date_naissance, ville, region, statut, activite,
                 interets, source, motivation, consent_image, etat, created_at
            FROM members ORDER BY created_at DESC LIMIT 500`,
       ),

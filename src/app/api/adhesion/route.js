@@ -1,10 +1,10 @@
 // POST /api/adhesion : enregistre une nouvelle adhésion.
 import { NextResponse, after } from "next/server";
 import { z } from "zod";
-import { query, normalizePhone, assurerColonneRegion } from "@/lib/db";
+import { query, normalizePhone, assurerColonnes } from "@/lib/db";
 import { essai, ipDepuis } from "@/lib/limite";
 import { annoncerInscription } from "@/lib/push";
-import { TRANCHES_AGE } from "@/lib/tranches";
+import { ageDepuis, erreurNaissance, trancheDepuisAge } from "@/lib/age";
 import { REGIONS } from "@/lib/regions";
 
 const TAILLE_MAX = 10_000; // 10 Ko : largement assez pour une adhésion
@@ -29,8 +29,14 @@ const Adhesion = z.object({
     }
     return n;
   }),
-  trancheAge: z.any().refine((v) => TRANCHES_AGE.includes(v), {
-    message: "Choisissez une tranche d'âge proposée (à partir de 35 ans).",
+  // Date de naissance "AAAA-MM-JJ" : il faut avoir au moins 35 ans (vérifié ici, pas seulement dans le navigateur)
+  dateNaissance: z.any().transform((v, ctx) => {
+    const pb = erreurNaissance(typeof v === "string" ? v : "");
+    if (pb) {
+      ctx.addIssue({ code: "custom", message: pb });
+      return z.NEVER;
+    }
+    return v;
   }),
   region: z.any().refine((v) => REGIONS.includes(v), {
     message: "Choisissez votre région.",
@@ -95,18 +101,18 @@ export async function POST(request) {
 
   const d = parsed.data;
   try {
-    await assurerColonneRegion();
+    await assurerColonnes();
     const { rows } = await query(
       `INSERT INTO members
          (prenom, nom, telephone, tranche_age, ville, statut, activite,
-          interets, source, motivation, consent_data, consent_image, region)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+          interets, source, motivation, consent_data, consent_image, region, date_naissance)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
        RETURNING id`,
       [
         d.prenom,
         d.nom,
         d.telephone,
-        d.trancheAge,
+        trancheDepuisAge(ageDepuis(d.dateNaissance)), // tranche calculée, jamais saisie
         d.ville,
         d.statut,
         d.activite,
@@ -116,6 +122,7 @@ export async function POST(request) {
         d.consentData,
         d.consentImage,
         d.region,
+        d.dateNaissance,
       ],
     );
     const id = Number(rows[0].id);

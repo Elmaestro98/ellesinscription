@@ -9,6 +9,7 @@ import { majEtat, supprimerMembre, restaurerMembre } from "./actions";
 import Icone from "../Icone";
 import { annoncer } from "../Toasts";
 import { lienGroupeWhatsApp } from "@/content/reseaux";
+import { ageDepuis, dateLisible } from "@/lib/age";
 
 const ACTUALISATION = 30_000; // toutes les 30 secondes
 
@@ -427,7 +428,14 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
 
               <div className="fiche">
                 <dl>
-                  <div><dt>Âge</dt><dd>{m.tranche_age}</dd></div>
+                  <div>
+                    <dt>Âge</dt>
+                    <dd>
+                      {m.date_naissance
+                        ? `${ageDepuis(m.date_naissance)} ans · née le ${dateLisible(m.date_naissance)}`
+                        : m.tranche_age}
+                    </dd>
+                  </div>
                   <div><dt>Région</dt><dd>{m.region || "—"}</dd></div>
                   <div><dt>Statut</dt><dd>{m.statut}{m.activite ? ` · ${m.activite}` : ""}</dd></div>
                   <div><dt>Intérêts</dt><dd>{m.interets.join(", ") || "—"}</dd></div>

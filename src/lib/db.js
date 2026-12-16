@@ -1,6 +1,9 @@
 // Connexion Postgres (côté serveur uniquement) + utilitaires.
 import pg from "pg";
 
+// Les dates (sans heure) sont lues telles quelles, "AAAA-MM-JJ" : pas de décalage de fuseau horaire.
+pg.types.setTypeParser(1082, (v) => v);
+
 export { normalizePhone, formatPhone } from "./phone";
 export { ETATS, isEtat } from "./etats";
 
@@ -34,13 +37,16 @@ export function query(text, params) {
   return pool.query(text, params);
 }
 
-// Ajoute la colonne "region" si elle n'existe pas encore (une seule fois par démarrage).
-// Les membres inscrites avant l'ajout gardent une région vide.
-let regionPrete = null;
-export function assurerColonneRegion() {
-  regionPrete ??= query("ALTER TABLE members ADD COLUMN IF NOT EXISTS region text").catch((e) => {
-    regionPrete = null;
+// Ajoute les colonnes "region" et "date_naissance" si elles n'existent pas encore
+// (une seule fois par démarrage). Les membres inscrites avant l'ajout les gardent vides.
+let colonnesPretes = null;
+export function assurerColonnes() {
+  colonnesPretes ??= query(
+    `ALTER TABLE members ADD COLUMN IF NOT EXISTS region text,
+                        ADD COLUMN IF NOT EXISTS date_naissance date`,
+  ).catch((e) => {
+    colonnesPretes = null;
     throw e;
   });
-  return regionPrete;
+  return colonnesPretes;
 }

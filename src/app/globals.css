@@ -178,6 +178,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ===== Puces ===== */
 .group { margin-bottom: 18px; }
 .group > .label { font-weight: 600; margin-bottom: 8px; display: block; }
+/* Date de naissance : trois menus côte à côte (jour, mois, année) */
+.naissance-menus { display: grid; grid-template-columns: 0.9fr 1.5fr 1.15fr; gap: 8px; }
+.naissance-menus .field { margin-bottom: 0; min-width: 0; }
+/* cases étroites : texte et flèche resserrés pour ne jamais se chevaucher */
+.naissance-menus select {
+  padding: 22px 24px 8px 12px;
+  background-position: calc(100% - 16px) 26px, calc(100% - 10px) 26px;
+}
+.naissance-menus label { left: 12px; right: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* très petits écrans : le mois (nom le plus long) prend toute la ligne, jour et année dessous */
+@media (max-width: 380px) {
+  .naissance-menus { grid-template-columns: 1fr 1fr; grid-template-areas: "mois mois" "jour annee"; }
+  .naissance-menus .field:nth-child(1) { grid-area: jour; }
+  .naissance-menus .field:nth-child(2) { grid-area: mois; }
+  .naissance-menus .field:nth-child(3) { grid-area: annee; }
+}
+.naissance .aide { margin: 6px 0 0; font-size: 13px; color: var(--mut); }
+.naissance.err select { border-color: var(--err); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   min-height: 44px;

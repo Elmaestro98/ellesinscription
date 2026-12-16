@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS members (
   tranche_age   text        NOT NULL,
   ville         text        NOT NULL,
   region        text,                         -- ajoutée après coup : vide pour les premières membres
+  date_naissance date,                        -- ajoutée après coup : vide pour les premières membres
   statut        text        NOT NULL,
   activite      text,
   interets      text[]      NOT NULL DEFAULT '{}',
@@ -44,3 +45,4 @@ CREATE TABLE IF NOT EXISTS push_abonnements (
 
 -- Colonne ajoutée après la création de la table
 ALTER TABLE members ADD COLUMN IF NOT EXISTS region text;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS date_naissance date;

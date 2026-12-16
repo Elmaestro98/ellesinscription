@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { normalizePhone, formatPhone } from "@/lib/phone";
-import { TRANCHES_AGE } from "@/lib/tranches";
+import { MOIS, anneesProposees, dateIso, ageDepuis, dateLisible, erreurNaissance } from "@/lib/age";
 import { REGIONS } from "@/lib/regions";
 import Icone from "./Icone";
 import Femmes from "./Femmes";
@@ -50,7 +50,9 @@ const VIDE = {
   prenom: "",
   nom: "",
   telephone: "",
-  trancheAge: "",
+  jourN: "",
+  moisN: "",
+  anneeN: "",
   region: "",
   ville: "",
   statut: "",
@@ -73,7 +75,12 @@ function valider(etape, f) {
     else if (!normalizePhone(f.telephone))
       e.telephone =
         "Numéro invalide : 9 chiffres commençant par 70, 75, 76, 77, 78 ou 33.";
-    if (!f.trancheAge) e.trancheAge = "Choisissez votre tranche d'âge.";
+    if (!f.jourN || !f.moisN || !f.anneeN)
+      e.naissance = "Indiquez votre date de naissance (jour, mois et année).";
+    else {
+      const pb = erreurNaissance(dateIso(f.jourN, f.moisN, f.anneeN) ?? "");
+      if (pb) e.naissance = pb;
+    }
   }
   if (etape === 1) {
     if (!REGIONS.includes(f.region)) e.region = "Choisissez votre région.";
@@ -146,6 +153,50 @@ function Puces({ label, options, value, onChange, multiple, error, name }) {
   );
 }
 
+/* Date de naissance en trois menus (jour, mois, année) : plus simple qu'un calendrier
+   pour remonter loin dans les années, et identique sur tous les téléphones. */
+function DateNaissance({ jour, mois, annee, onJour, onMois, onAnnee, error }) {
+  const annees = anneesProposees();
+  const menu = (id, label, value, onChange, options) => (
+    <div className="field">
+      <select
+        id={id}
+        className={value ? "filled" : ""}
+        value={value}
+        onChange={onChange}
+        aria-invalid={!!error}
+        aria-describedby={error ? "naissance-err" : undefined}
+      >
+        <option value="" disabled hidden></option>
+        {options.map(([v, t]) => (
+          <option key={v} value={v}>
+            {t}
+          </option>
+        ))}
+      </select>
+      <label htmlFor={id}>{label}</label>
+    </div>
+  );
+  return (
+    <div className={`group naissance${error ? " err" : ""}`} role="group" aria-labelledby="naissance-lbl">
+      <span className="label" id="naissance-lbl">
+        Date de naissance
+      </span>
+      <div className="naissance-menus">
+        {menu("jourN", "Jour", jour, onJour, Array.from({ length: 31 }, (_, i) => [String(i + 1), String(i + 1)]))}
+        {menu("moisN", "Mois", mois, onMois, MOIS.map((m, i) => [String(i + 1), m[0].toUpperCase() + m.slice(1)]))}
+        {menu("anneeN", "Année", annee, onAnnee, annees.map((a) => [a, a]))}
+      </div>
+      <p className="aide">L&apos;inscription est ouverte à partir de 35 ans.</p>
+      {error && (
+        <p className="msg" id="naissance-err" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /* ====== Page ====== */
 export default function Adhesion({ membres = null }) {
   const [f, setF] = useState(VIDE);
@@ -205,7 +256,6 @@ export default function Adhesion({ membres = null }) {
       if (b && typeof b === "object") {
         const repris = { ...VIDE, ...b.f, site: "" };
         // Une tranche d'âge qui n'est plus proposée doit être choisie à nouveau
-        if (!TRANCHES_AGE.includes(repris.trancheAge)) repris.trancheAge = "";
         if (!REGIONS.includes(repris.region)) repris.region = "";
         setF(repris);
         if (Number.isInteger(b.etape))
@@ -289,7 +339,7 @@ export default function Adhesion({ membres = null }) {
       const res = await fetch("/api/adhesion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(f),
+        body: JSON.stringify({ ...f, dateNaissance: dateIso(f.jourN, f.moisN, f.anneeN) }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -506,13 +556,14 @@ export default function Adhesion({ membres = null }) {
                           maxLength={20}
                         />
                       </Champ>
-                      <Puces
-                        name="age"
-                        label="Votre tranche d'âge"
-                        options={TRANCHES_AGE}
-                        value={f.trancheAge}
-                        onChange={maj("trancheAge")}
-                        error={err("trancheAge")}
+                      <DateNaissance
+                        jour={f.jourN}
+                        mois={f.moisN}
+                        annee={f.anneeN}
+                        onJour={maj("jourN")}
+                        onMois={maj("moisN")}
+                        onAnnee={maj("anneeN")}
+                        error={err("naissance")}
                         key={`a${essai}`}
                       />
                     </>
@@ -647,8 +698,11 @@ export default function Adhesion({ membres = null }) {
                             </dd>
                           </div>
                           <div>
-                            <dt>Âge</dt>
-                            <dd>{f.trancheAge}</dd>
+                            <dt>Date de naissance</dt>
+                            <dd>
+                              {dateLisible(dateIso(f.jourN, f.moisN, f.anneeN))} (
+                              {ageDepuis(dateIso(f.jourN, f.moisN, f.anneeN))} ans)
+                            </dd>
                           </div>
                           <div>
                             <dt>Région</dt>
