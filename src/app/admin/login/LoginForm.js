@@ -19,7 +19,7 @@ export default function LoginForm({ suite, sortie = false }) {
   // Arrivée après "Se déconnecter"
   useEffect(() => {
     if (!sortie) return;
-    notifier("À bientôt dans l'espace du bureau.", { type: "info", titre: "Tu es déconnectée" });
+    notifier("À bientôt dans l'espace du bureau.", { type: "info", titre: "Vous êtes déconnectée" });
     window.history.replaceState(null, "", window.location.pathname); // retire ?sortie=1 de l'adresse
   }, [sortie, notifier]);
 

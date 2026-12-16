@@ -8,7 +8,7 @@ import { z } from "zod";
 import { ETATS } from "@/lib/etats";
 
 export async function majEtat(id, etat) {
-  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnecte-toi." };
+  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnectez-vous." };
 
   const n = Number(id);
   if (!Number.isInteger(n) || n <= 0 || !isEtat(etat)) {
@@ -47,7 +47,7 @@ function simple(r) {
 }
 
 export async function supprimerMembre(id) {
-  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnecte-toi." };
+  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnectez-vous." };
 
   const n = Number(id);
   if (!Number.isInteger(n) || n <= 0) return { ok: false, erreur: "Demande invalide." };
@@ -87,7 +87,7 @@ const FicheRestauree = z.object({
 });
 
 export async function restaurerMembre(fiche) {
-  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnecte-toi." };
+  if (!(await estConnectee())) return { ok: false, erreur: "Session expirée, reconnectez-vous." };
 
   const p = FicheRestauree.safeParse(fiche);
   if (!p.success) return { ok: false, erreur: "Impossible de restaurer cette fiche." };

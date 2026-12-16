@@ -146,7 +146,7 @@ export default function Femmes({ mode = "scene" }) {
                   <path d={FOULARDS[f.foulard]} fill={f.couleur} />
                   {mode === "accueil" && i === 4 && (
                     <text className="toi" x="0" y="-168" textAnchor="middle">
-                      Toi
+                      Vous
                     </text>
                   )}
                 </g>

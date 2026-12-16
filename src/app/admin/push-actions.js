@@ -6,7 +6,7 @@ import {
   pushConfig, abonnementValide, enregistrerAbonnement, supprimerAbonnement, abonnementExiste, envoyer,
 } from "@/lib/push";
 
-const SESSION = { ok: false, erreur: "Session expirée, reconnecte-toi." };
+const SESSION = { ok: false, erreur: "Session expirée, reconnectez-vous." };
 
 function nomAppareil(ua = "") {
   const os = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "Appareil";
@@ -51,7 +51,7 @@ export async function testerPush(endpoint) {
   if (!(await estConnectee())) return SESSION;
   try {
     const r = await envoyer(
-      { titre: "Notifications activées", texte: "Tu seras prévenue à chaque nouvelle inscription.", url: "/admin", tag: "test" },
+      { titre: "Notifications activées", texte: "Vous serez prévenue à chaque nouvelle inscription.", url: "/admin", tag: "test" },
       String(endpoint).slice(0, 1000),
     );
     return r.envoyes ? { ok: true } : { ok: false, erreur: "Le test n'a pas pu être envoyé. Réactive les notifications." };

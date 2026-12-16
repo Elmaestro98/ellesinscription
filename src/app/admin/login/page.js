@@ -40,7 +40,7 @@ export default async function LoginPage({ searchParams }) {
             <LoginForm suite={suite} sortie={sp?.sortie === "1"} />
           ) : (
             <div className="alert" role="alert">
-              L&apos;espace admin n&apos;est pas encore configuré. Ajoute <code>ADMIN_USER</code> et{" "}
+              L&apos;espace admin n&apos;est pas encore configuré. Ajoutez <code>ADMIN_USER</code> et{" "}
               <code>ADMIN_PASSWORD</code> dans <code>.env.local</code>, puis relance le serveur.
             </div>
           )}

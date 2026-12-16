@@ -16,7 +16,7 @@ const dancing = Dancing_Script({
 });
 
 export const metadata = {
-  title: "Elles · Rejoins le club",
+  title: "Elles · Rejoignez le club",
   description: "Formulaire d'adhésion du club féminin Elles. Ensemble, plus fortes.",
 };
 

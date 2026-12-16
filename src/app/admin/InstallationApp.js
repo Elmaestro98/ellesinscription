@@ -45,7 +45,7 @@ export default function InstallationApp() {
     };
     const installee = () => {
       setVisible(false);
-      annoncer("Retrouve « Elles Admin » sur ton écran d'accueil.", { titre: "Application installée" });
+      annoncer("Retrouvez « Elles Admin » sur votre écran d'accueil.", { titre: "Application installée" });
     };
     window.addEventListener("beforeinstallprompt", proposer);
     window.addEventListener("appinstalled", installee);
@@ -98,7 +98,7 @@ export default function InstallationApp() {
             puis « Sur l&apos;écran d&apos;accueil ».
           </span>
         ) : (
-          <span>Accès direct depuis ton écran d&apos;accueil, en plein écran.</span>
+          <span>Accès direct depuis votre écran d&apos;accueil, en plein écran.</span>
         )}
       </div>
       {!ios && (

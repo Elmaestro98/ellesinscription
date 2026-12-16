@@ -44,7 +44,7 @@ export async function POST(request) {
   const limite = essai("adhesion", ipDepuis(request.headers), 5, 10 * 60 * 1000);
   if (!limite.ok) {
     return NextResponse.json(
-      { ok: false, error: "Trop d'envois. Réessaie dans quelques minutes." },
+      { ok: false, error: "Trop d'envois. Réessayez dans quelques minutes." },
       { status: 429, headers: { "Retry-After": String(limite.attente) } },
     );
   }
@@ -122,7 +122,7 @@ export async function POST(request) {
     }
     console.error("[adhesion]", err);
     return NextResponse.json(
-      { ok: false, error: "Erreur serveur, réessaie dans un instant." },
+      { ok: false, error: "Erreur serveur, réessayez dans un instant." },
       { status: 500 },
     );
   }

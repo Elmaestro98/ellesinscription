@@ -17,7 +17,7 @@ export async function connexion(_etat, formData) {
   const limite = essai("connexion", ip, 5, 15 * 60 * 1000);
   if (!limite.ok) {
     const minutes = Math.ceil(limite.attente / 60);
-    return { erreur: `Trop d'essais. Réessaie dans ${minutes} minute${minutes > 1 ? "s" : ""}.` };
+    return { erreur: `Trop d'essais. Réessayez dans ${minutes} minute${minutes > 1 ? "s" : ""}.` };
   }
 
   const user = String(formData.get("identifiant") || "").trim();

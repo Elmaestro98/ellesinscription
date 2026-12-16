@@ -12,7 +12,7 @@ import { annoncer } from "../Toasts";
 const ACTUALISATION = 30_000; // toutes les 30 secondes
 
 const WHATSAPP_BIENVENUE = (prenom) =>
-  `Bonjour ${prenom}, ici l'équipe Elles. Merci pour ton inscription au club, nous sommes ravies de t'accueillir. Ensemble, plus fortes !`;
+  `Bonjour ${prenom}, ici l'équipe Elles. Merci pour votre inscription au club, nous sommes ravies de vous accueillir. Ensemble, plus fortes !`;
 
 /* ---------- Petits utilitaires ---------- */
 const simplifier = (s) =>
@@ -364,7 +364,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
             placeholder="Nom, numéro, ville, intérêt…"
             aria-label="Rechercher une membre : nom, numéro, ville ou intérêt"
           />
-          <kbd title="Appuie sur / pour chercher">/</kbd>
+          <kbd title="Appuyez sur / pour chercher">/</kbd>
         </div>
       </div>
 
@@ -449,7 +449,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
                     href={`https://wa.me/221${m.telephone}?text=${encodeURIComponent(WHATSAPP_BIENVENUE(m.prenom))}`}
                     onClick={() => {
                       if (m.etat === "nouvelle") {
-                        notifier(`Tu as écrit à ${m.prenom}.`, {
+                        notifier(`Vous avez écrit à ${m.prenom}.`, {
                           type: "info",
                           duree: 10000,
                           action: { label: "Marquer contactée", fn: () => changer(m, "contactee") },
@@ -484,7 +484,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
 
       {filtrees.length === 0 && (
         <p className="vide centre">
-          {liste.length === 0 ? "Aucune membre pour le moment. Les inscriptions apparaîtront ici en direct." : "Aucune membre ne correspond à ta recherche."}
+          {liste.length === 0 ? "Aucune membre pour le moment. Les inscriptions apparaîtront ici en direct." : "Aucune membre ne correspond à votre recherche."}
         </p>
       )}
 

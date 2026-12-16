@@ -11,9 +11,9 @@ function moisAnnee() {
 }
 
 const ETAPES = [
-  { titre: "Inscription reçue", texte: "Tes informations sont bien enregistrées." },
-  { titre: "L'équipe te contacte", texte: "Un membre du bureau t'écrit sur WhatsApp pour faire connaissance." },
-  { titre: "Bienvenue au club", texte: "Tu découvres les activités et tu rencontres les autres membres." },
+  { titre: "Inscription reçue", texte: "Vos informations sont bien enregistrées." },
+  { titre: "L'équipe vous contacte", texte: "Un membre du bureau vous écrit sur WhatsApp pour faire connaissance." },
+  { titre: "Bienvenue au club", texte: "Vous découvrez les activités et vous rencontrez les autres membres." },
 ];
 
 export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) {
@@ -21,7 +21,7 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
 
   async function inviter() {
     const url = window.location.origin;
-    const texte = `Je viens de rejoindre Elles, un club ouvert à toutes les femmes au Sénégal. Rejoins-nous : ${url}`;
+    const texte = `Je viens de rejoindre Elles, un club ouvert à toutes les femmes au Sénégal. Rejoignez-nous : ${url}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: "Elles · Club féminin", text: texte, url });
@@ -31,7 +31,7 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
       if (e?.name === "AbortError") return; // partage annulé par l'utilisatrice
     }
     window.open(`https://wa.me/?text=${encodeURIComponent(texte)}`, "_blank", "noopener,noreferrer");
-    setPartage("Choisis une amie dans WhatsApp pour lui envoyer le lien.");
+    setPartage("Choisissez une amie dans WhatsApp pour lui envoyer le lien.");
   }
 
   const mots = ["Bienvenue,", `${prenom} !`];
@@ -53,12 +53,12 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
           </span>
         ))}
       </h2>
-      <p className="bv-sous">Tu fais maintenant partie d&apos;Elles.</p>
+      <p className="bv-sous">Vous faites maintenant partie d&apos;Elles.</p>
 
       <Femmes mode="accueil" />
 
       {/* Carte de membre */}
-      <div className="bv-carte" aria-label="Ta carte de membre">
+      <div className="bv-carte" aria-label="Votre carte de membre">
         <div className="bv-carte-haut">
           <img src="/logo-blanc.png" alt="" />
           <div>
@@ -122,7 +122,7 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
       </div>
       {partage && <p className="bv-info" role="status">{partage}</p>}
 
-      <Reseaux variante="clair" titre="Suis la vie du club" />
+      <Reseaux variante="clair" titre="Suivez la vie du club" />
       <p className="signature bv-signature">Ensemble, plus fortes.</p>
     </div>
   );

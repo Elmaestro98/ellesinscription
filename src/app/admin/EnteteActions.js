@@ -25,7 +25,7 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
     try {
       const res = await fetch("/api/admin/export", { cache: "no-store" });
       if (res.status === 401) {
-        annoncer("Reconnecte-toi pour exporter la liste.", { type: "err", titre: "Session expirée" });
+        annoncer("Reconnectez-vous pour exporter la liste.", { type: "err", titre: "Session expirée" });
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
@@ -41,7 +41,7 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       annoncer(`${Math.max(lignes, 0)} membre${lignes > 1 ? "s" : ""} dans ${nom}`, { titre: "Export téléchargé" });
     } catch {
-      annoncer("Vérifie ta connexion et réessaie.", { type: "err", titre: "Export impossible" });
+      annoncer("Vérifiez votre connexion et réessayez.", { type: "err", titre: "Export impossible" });
     } finally {
       setExport(false);
     }

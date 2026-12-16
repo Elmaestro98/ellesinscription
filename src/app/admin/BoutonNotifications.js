@@ -63,7 +63,7 @@ export default function BoutonNotifications({ clePublique }) {
       return;
     }
     setEtat("on");
-    annoncer("Tu recevras une alerte à chaque nouvelle inscription. Un test arrive…", { titre: "Notifications activées" });
+    annoncer("Vous recevrez une alerte à chaque nouvelle inscription. Un test arrive…", { titre: "Notifications activées" });
     const t = await testerPush(abo.endpoint);
     if (!t.ok) annoncer(t.erreur, { type: "err", titre: "Test non reçu" });
   }
@@ -86,7 +86,7 @@ export default function BoutonNotifications({ clePublique }) {
   async function clic() {
     if (occupe) return;
     if (etat === "ios") {
-      annoncer("Sur iPhone, installe d'abord l'app (Partager, puis « Sur l'écran d'accueil »), puis ouvre-la pour activer les alertes.", {
+      annoncer("Sur iPhone, installez d'abord l'app (Partager, puis « Sur l'écran d'accueil »), puis ouvrez-la pour activer les alertes.", {
         type: "info",
         titre: "Installe l'app d'abord",
         duree: 9000,
@@ -94,11 +94,11 @@ export default function BoutonNotifications({ clePublique }) {
       return;
     }
     if (etat === "indisponible") {
-      annoncer("Ce navigateur ne gère pas les notifications. Essaie Chrome, Edge, Firefox ou Safari récent.", { type: "err", titre: "Non disponible" });
+      annoncer("Ce navigateur ne gère pas les notifications. Essayez Chrome, Edge, Firefox ou Safari récent.", { type: "err", titre: "Non disponible" });
       return;
     }
     if (etat === "refusees") {
-      annoncer("Tu les as bloquées : réautorise-les dans les réglages du site (icône à gauche de l'adresse), puis réessaie.", {
+      annoncer("Vous les avez bloquées : réautorisez-les dans les réglages du site (icône à gauche de l'adresse), puis réessayez.", {
         type: "err",
         titre: "Notifications bloquées",
         duree: 9000,
@@ -111,7 +111,7 @@ export default function BoutonNotifications({ clePublique }) {
       else await activer();
     } catch (e) {
       console.error(e);
-      annoncer("Réessaie dans un instant.", { type: "err", titre: "Une erreur est survenue" });
+      annoncer("Réessayez dans un instant.", { type: "err", titre: "Une erreur est survenue" });
     } finally {
       setOccupe(false);
     }

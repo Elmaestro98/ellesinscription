@@ -22,7 +22,6 @@ const STATUTS = [
   "Entrepreneure",
   "Salariée",
   "Fonctionnaire",
-  "En recherche d'emploi",
   "Femme au foyer",
   "Retraitée",
   "Autre",
@@ -30,7 +29,6 @@ const STATUTS = [
 const INTERETS = [
   "Bien-être",
   "Réseau et opportunités",
-  "Entrepreneuriat",
   "Formations",
   "Sport",
   "Culture et loisirs",
@@ -73,25 +71,25 @@ const VIDE = {
 function valider(etape, f) {
   const e = {};
   if (etape === 0) {
-    if (!f.prenom.trim()) e.prenom = "Indique ton prénom.";
-    if (!f.nom.trim()) e.nom = "Indique ton nom.";
-    if (!f.telephone.trim()) e.telephone = "Indique ton numéro de téléphone.";
+    if (!f.prenom.trim()) e.prenom = "Indiquez votre prénom.";
+    if (!f.nom.trim()) e.nom = "Indiquez votre nom.";
+    if (!f.telephone.trim()) e.telephone = "Indiquez votre numéro de téléphone.";
     else if (!normalizePhone(f.telephone))
       e.telephone =
         "Numéro invalide : 9 chiffres commençant par 70, 75, 76, 77, 78 ou 33.";
-    if (!f.trancheAge) e.trancheAge = "Choisis ta tranche d'âge.";
+    if (!f.trancheAge) e.trancheAge = "Choisissez votre tranche d'âge.";
   }
   if (etape === 1) {
-    if (!f.ville.trim()) e.ville = "Indique ta ville.";
-    if (!f.statut) e.statut = "Choisis ce qui te correspond le mieux.";
+    if (!f.ville.trim()) e.ville = "Indiquez votre ville.";
+    if (!f.statut) e.statut = "Choisissez ce qui vous correspond le mieux.";
   }
   if (etape === 2) {
     if (f.interets.length === 0)
-      e.interets = "Choisis au moins un centre d'intérêt.";
+      e.interets = "Choisissez au moins un centre d'intérêt.";
   }
   if (etape === 3) {
     if (!f.consentData)
-      e.consentData = "Ton accord est nécessaire pour t'inscrire.";
+      e.consentData = "Votre accord est nécessaire pour vous inscrire.";
   }
   return e;
 }
@@ -178,7 +176,7 @@ export default function Adhesion({ membres = null }) {
     }),
     () => ({
       titre: "Super choix",
-      texte: "Dernière étape : vérifie et confirme ton inscription.",
+      texte: "Dernière étape : vérifiez et confirmez votre inscription.",
     }),
   ];
 
@@ -212,7 +210,7 @@ export default function Adhesion({ membres = null }) {
         if (Number.isInteger(b.etape))
           setEtape(Math.min(Math.max(b.etape, 0), 3));
         if (b.f?.prenom || b.etape > 0) {
-          notifier("Tu peux reprendre là où tu t'étais arrêtée.", {
+          notifier("Vous pouvez reprendre là où vous vous étiez arrêtée.", {
             type: "info",
             titre: "Inscription en cours retrouvée",
             duree: 7000,
@@ -297,7 +295,7 @@ export default function Adhesion({ membres = null }) {
         localStorage.removeItem(DRAFT_KEY);
         setNumero(Number(data.id) || 0);
         setFini(true);
-        notifier("L'équipe Elles va te contacter très vite.", {
+        notifier("L'équipe Elles va vous contacter très vite.", {
           titre: "Inscription envoyée",
         });
         remonter();
@@ -306,19 +304,19 @@ export default function Adhesion({ membres = null }) {
       let msg;
       if (res.status === 409) {
         msg =
-          "Ce numéro est déjà inscrit chez Elles. Si c'est une erreur, écris-nous sur WhatsApp.";
+          "Ce numéro est déjà inscrit chez Elles. Si c'est une erreur, écrivez-nous sur WhatsApp.";
       } else if (res.status === 429) {
         msg =
           data.error ||
-          "Trop d'essais. Patiente quelques minutes puis réessaie.";
+          "Trop d'essais. Patientez quelques minutes puis réessayez.";
       } else {
         msg =
-          data.error || "Une erreur est survenue. Réessaie dans un instant.";
+          data.error || "Une erreur est survenue. Réessayez dans un instant.";
       }
       setErreurServeur(msg);
       notifier(msg, { type: "err", titre: "Inscription non envoyée" });
     } catch {
-      const msg = "Vérifie ta connexion internet et réessaie.";
+      const msg = "Vérifiez votre connexion internet et réessayez.";
       setErreurServeur("Connexion impossible. " + msg);
       notifier(msg, { type: "err", titre: "Connexion impossible" });
     } finally {
@@ -344,7 +342,7 @@ export default function Adhesion({ membres = null }) {
           <div className="hero-contenu">
             <img className="hero-logo" src="/logo-blanc.png" alt="Logo Elles" />
             <h1>
-              Rejoins <em>Elles</em>
+              Rejoignez <em>Elles</em>
             </h1>
             <p className="signature">Club féminin</p>
             <div className="hero-efface">
@@ -446,7 +444,7 @@ export default function Adhesion({ membres = null }) {
                   {etape === 0 && (
                     <>
                       <h2>Faisons connaissance</h2>
-                      <p className="sub">Dis-nous qui tu es.</p>
+                      <p className="sub">Dites-nous qui vous êtes.</p>
                       <div className="row">
                         <Champ
                           id="prenom"
@@ -509,7 +507,7 @@ export default function Adhesion({ membres = null }) {
                       </Champ>
                       <Puces
                         name="age"
-                        label="Ta tranche d'âge"
+                        label="Votre tranche d'âge"
                         options={TRANCHES_AGE}
                         value={f.trancheAge}
                         onChange={maj("trancheAge")}
@@ -521,14 +519,14 @@ export default function Adhesion({ membres = null }) {
 
                   {etape === 1 && (
                     <>
-                      <h2>Ta situation</h2>
+                      <h2>Votre situation</h2>
                       <p className="sub">
-                        Pour mieux te connaître et te proposer les bonnes
+                        Pour mieux vous connaître et vous proposer les bonnes
                         activités.
                       </p>
                       <Champ
                         id="ville"
-                        label="Ta ville"
+                        label="Votre ville"
                         error={err("ville")}
                         key={`v${essai}`}
                       >
@@ -544,7 +542,7 @@ export default function Adhesion({ membres = null }) {
                       </Champ>
                       <Puces
                         name="statut"
-                        label="Tu es…"
+                        label="Vous êtes…"
                         options={STATUTS}
                         value={f.statut}
                         onChange={maj("statut")}
@@ -553,7 +551,7 @@ export default function Adhesion({ membres = null }) {
                       />
                       <Champ
                         id="activite"
-                        label="Ton activité ou domaine (facultatif)"
+                        label="Votre activité ou domaine (facultatif)"
                       >
                         <input
                           id="activite"
@@ -568,13 +566,13 @@ export default function Adhesion({ membres = null }) {
 
                   {etape === 2 && (
                     <>
-                      <h2>Tes envies</h2>
+                      <h2>Vos envies</h2>
                       <p className="sub">
                         Qu&apos;est-ce qui t&apos;attire chez Elles ?
                       </p>
                       <Puces
                         name="interets"
-                        label="Tes centres d'intérêt (plusieurs choix possibles)"
+                        label="Vos centres d'intérêt (plusieurs choix possibles)"
                         options={INTERETS}
                         value={f.interets}
                         onChange={maj("interets")}
@@ -584,14 +582,14 @@ export default function Adhesion({ membres = null }) {
                       />
                       <Puces
                         name="source"
-                        label="Comment as-tu connu Elles ?"
+                        label="Comment avez-vous connu Elles ?"
                         options={SOURCES}
                         value={f.source}
                         onChange={maj("source")}
                       />
                       <Champ
                         id="motivation"
-                        label="Un mot sur ta motivation (facultatif)"
+                        label="Un mot sur votre motivation (facultatif)"
                       >
                         <textarea
                           id="motivation"
@@ -608,7 +606,7 @@ export default function Adhesion({ membres = null }) {
                     <>
                       <h2>On vérifie ensemble</h2>
                       <p className="sub">
-                        Relis tes réponses avant d&apos;envoyer.
+                        Relisez vos réponses avant d&apos;envoyer.
                       </p>
                       <div className="recap">
                         <dl>

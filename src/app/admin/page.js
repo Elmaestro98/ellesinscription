@@ -49,7 +49,7 @@ export default async function AdminPage({ searchParams }) {
     total = compte.rows[0].n;
   } catch (e) {
     console.error("[admin]", e);
-    erreur = "Impossible de lire la base de données. Vérifie DATABASE_URL et lance « npm run db:init ».";
+    erreur = "Impossible de lire la base de données. Vérifiez DATABASE_URL et lancez « npm run db:init ».";
   }
 
   return (

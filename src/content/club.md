@@ -27,13 +27,13 @@
 suite: C'est quoi Elles ?, Qui peut rejoindre ?, Quelles sont les activités ?, Comment s'inscrire ?
 
 Bonjour, je suis **Dokhé**, l'assistante d'Elles, le club féminin.
-Pose-moi toutes tes questions sur le club, ou choisis-en une ci-dessous.
+Posez-moi toutes vos questions sur le club, ou choisissez-en une ci-dessous.
 
 ## [incompris]
 suite: C'est quoi Elles ?, Quelles sont les activités ?, Comment s'inscrire ?, Contacter l'équipe
 
-Je n'ai pas bien compris ta question.
-Essaie avec d'autres mots, choisis une question ci-dessous, ou écris directement à l'équipe :
+Je n'ai pas bien compris votre question.
+Essayez avec d'autres mots, choisissez une question ci-dessous, ou écrivez directement à l'équipe :
 {whatsapp}
 
 ## C'est quoi Elles ?
@@ -49,17 +49,17 @@ Notre devise : **« Ensemble, plus fortes. »**
 mots-clés: qui peut, rejoindre, adherer, devenir membre, condition, conditions, age, ans, homme, hommes, ville, region, dakar, thies, saint louis, ziguinchor, etudiante, ouvert, ouverte, critere
 suite: Comment s'inscrire ?
 
-Le club est ouvert à **toutes les femmes, partout au Sénégal**, quelle que soit ta ville ou ta situation : étudiante, entrepreneure, salariée, femme au foyer…
+Le club est ouvert à **toutes les femmes, partout au Sénégal**, quelle que soit votre ville ou votre situation : étudiante, entrepreneure, salariée, femme au foyer…
 [À COMPLÉTER : âge minimum (le formulaire commence à 18 ans), autres conditions éventuelles]
 
 ## Quelles sont les activités ?
-mots-clés: activite, activites, faire, programme, atelier, ateliers, formation, formations, sport, bien etre, culture, sortie, sorties, entrepreneuriat, reseau, networking, solidarite, theme, themes
+mots-clés: activite, activites, faire, programme, atelier, ateliers, formation, formations, sport, bien etre, culture, sortie, sorties, reseau, networking, solidarite, theme, themes
 suite: Comment s'inscrire ?
 
 Le club s'organise autour de plusieurs thèmes :
 - Bien-être et développement personnel
 - Réseau et opportunités
-- Entrepreneuriat et formations
+- Formations
 - Sport, culture et loisirs
 - Solidarité et entraide
 [À COMPLÉTER : exemples concrets d'activités (ateliers, sorties, conférences…)]
@@ -69,31 +69,31 @@ mots-clés: inscrire, inscription, inscris, s'inscrire, rejoindre, adhesion, adh
 suite: Que deviennent mes données ?
 
 C'est simple et rapide, **environ 2 minutes** :
-- Remplis le formulaire en 4 étapes : toi, ta situation, tes envies, confirmation
-- Vérifie tes réponses et envoie
-- L'équipe Elles te contacte ensuite sur WhatsApp pour t'accueillir.
+- Remplissez le formulaire en 4 étapes : vous, votre situation, vos envies, confirmation
+- Vérifiez vos réponses et envoyez
+- L'équipe Elles vous contacte ensuite sur WhatsApp pour vous accueillir.
 {inscription}
 
 ## Qu'est-ce que ça m'apporte ?
 mots-clés: apporte, avantage, avantages, interet, pourquoi rejoindre, benefice, gagner, aide, aider, opportunite, opportunites
 suite: Quelles sont les activités ?, Comment s'inscrire ?
 
-En rejoignant Elles, tu rejoins un réseau de femmes qui avancent **ensemble** : du soutien, des rencontres, des opportunités et des moments pour toi.
+En rejoignant Elles, vous rejoignez un réseau de femmes qui avancent **ensemble** : du soutien, des rencontres, des opportunités et des moments pour vous.
 [À COMPLÉTER : avantages concrets pour les membres (réductions, accompagnement, mentorat…)]
 
 ## Que deviennent mes données ?
 mots-clés: donnees, donnee, informations personnelles, numero, confidentialite, prive, securite, photo, photos, image, video, rgpd, cdp
 suite: Comment s'inscrire ?, Contacter l'équipe
 
-Tes informations servent uniquement à **gérer ton adhésion et te contacter**. Elles restent au bureau du club.
-- Ton accord pour conserver tes données est demandé à l'inscription
-- Le droit à l'image (photos et vidéos) est **facultatif** : tu choisis
+Vos informations servent uniquement à **gérer votre adhésion et vous contacter**. Elles restent au bureau du club.
+- Votre accord pour conserver vos données est demandé à l'inscription
+- Le droit à l'image (photos et vidéos) est **facultatif** : vous choisissez
 
 ## Contacter l'équipe
 mots-clés: contact, contacter, joindre, telephone, appeler, numero, whatsapp, parler, quelqu'un, humain, responsable, equipe, bureau, question
 suite: Comment s'inscrire ?, Où vous suivre ?
 
-Tu peux joindre l'équipe Elles :
+Vous pouvez joindre l'équipe Elles :
 - **77 244 51 44**
 - **77 416 97 85**
 Ou directement sur WhatsApp :
@@ -103,18 +103,18 @@ Ou directement sur WhatsApp :
 mots-clés: facebook, instagram, insta, tiktok, tik tok, fb, reseau, reseaux, reseaux sociaux, suivre, abonner, abonnement, compte, page facebook, page instagram, publication, publications
 suite: Comment s'inscrire ?, Contacter l'équipe
 
-Suis Elles sur les réseaux sociaux pour ne rien manquer de la vie du club :
+Suivez Elles sur les réseaux sociaux pour ne rien manquer de la vie du club :
 {reseaux}
 
 ## Bonjour
 mots-clés: bonjour, salut, hello, coucou, bonsoir, salam, salamalekum, assalamou alaikoum, nanga def, na nga def, hi, yo
 suite: C'est quoi Elles ?, Quelles sont les activités ?, Comment s'inscrire ?
 
-Bonjour, que souhaites-tu savoir sur Elles ?
+Bonjour, que souhaitez-vous savoir sur Elles ?
 
 ## Merci
 mots-clés: merci, jerejef, jerejeff, thanks, super, top, genial, parfait, cool, ok merci, d'accord, au revoir, bye, a bientot
 suite: Comment s'inscrire ?
 
-Avec plaisir. Si tu es prête, l'inscription prend 2 minutes. **Ensemble, plus fortes !**
+Avec plaisir. Si vous êtes prête, l'inscription prend 2 minutes. **Ensemble, plus fortes !**
 {inscription}

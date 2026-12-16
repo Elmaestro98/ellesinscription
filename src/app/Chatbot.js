@@ -15,7 +15,7 @@ const MEMOIRE = "elles-chatbot";
 const TEASER_VU = "elles-chatbot-teaser";
 
 const MSG_BIENTOT =
-  "Bonne question. L'équipe prépare encore cette information. En attendant, écris-nous directement, nous te répondrons rapidement :\n{whatsapp}";
+  "Bonne question. L'équipe prépare encore cette information. En attendant, écrivez-nous directement, nous vous répondrons rapidement :\n{whatsapp}";
 
 /* ---------- Affichage du texte (gras, puces, boutons) ---------- */
 function Gras({ texte }) {
@@ -54,7 +54,7 @@ function Contenu({ texte, onInscription }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() =>
-            annoncer("WhatsApp s'ouvre : l'équipe te répondra rapidement.", { type: "info", titre: "Direction WhatsApp" })
+            annoncer("WhatsApp s'ouvre : l'équipe vous répondra rapidement.", { type: "info", titre: "Direction WhatsApp" })
           }
         >
           <Icone nom="message" taille={16} /> Écrire sur WhatsApp
@@ -87,7 +87,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
   const messageAccueil = () => ({
     id: "accueil",
     de: "bot",
-    texte: accueil?.reponse || "Salut ! Pose-moi tes questions sur Elles.",
+    texte: accueil?.reponse || "Bonjour ! Posez-moi vos questions sur Elles.",
     suite: accueil?.suite || [],
   });
 
@@ -109,7 +109,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
       if (Array.isArray(m) && m.length > 1) {
         setNonLu(false);
         if (mode === "page") {
-          annoncer("Ta discussion avec Dokhé est toujours là.", {
+          annoncer("Votre discussion avec Dokhé est toujours là.", {
             type: "info",
             titre: "Discussion reprise",
             duree: 7000,
@@ -169,7 +169,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
     let texte;
     let suite;
     if (!sujet) {
-      texte = incompris?.reponse || "Je n'ai pas compris. Essaie avec d'autres mots.";
+      texte = incompris?.reponse || "Je n'ai pas compris. Essayez avec d'autres mots.";
       suite = incompris?.suite || [];
     } else {
       texte = sujet.reponse || MSG_BIENTOT;
@@ -271,8 +271,8 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
           ref={champ}
           value={saisie}
           onChange={(e) => setSaisie(e.target.value)}
-          placeholder="Écris ta question…"
-          aria-label="Ta question"
+          placeholder="Écrivez votre question…"
+          aria-label="Votre question"
           maxLength={200}
           autoComplete="off"
         />
@@ -292,7 +292,7 @@ export default function Chatbot({ sujets: sujetsFiche, mode = "bulle" }) {
         <div className="cb-teaser" role="status">
           <button type="button" className="cb-teaser-txt" onClick={ouvrir}>
             Des questions sur Elles ?<br />
-            <span>Dokhé, notre assistante, te répond.</span>
+            <span>Dokhé, notre assistante, vous répond.</span>
           </button>
           <button
             type="button"
