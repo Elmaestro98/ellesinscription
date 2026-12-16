@@ -2,7 +2,7 @@
 // Server action : changer l'état d'une membre, sans recharger la page.
 // Elle passe par /admin (protégé par proxy.js) et revérifie quand même la session.
 import { revalidatePath } from "next/cache";
-import { query, isEtat } from "@/lib/db";
+import { query, isEtat, assurerColonneRegion } from "@/lib/db";
 import { estConnectee } from "@/lib/auth";
 import { z } from "zod";
 import { ETATS } from "@/lib/etats";
@@ -33,7 +33,7 @@ export async function majEtat(id, etat) {
 /* ---------- Suppression d'une membre (avec possibilité d'annuler) ---------- */
 
 const COLONNES = `id, prenom, nom, telephone, tranche_age, ville, statut, activite, interets,
-  source, motivation, consent_data, consent_image, etat, notes, created_at, updated_at`;
+  source, motivation, consent_data, consent_image, etat, notes, created_at, updated_at, region`;
 
 // Transforme une ligne de la base en données simples (envoyables au navigateur).
 function simple(r) {
@@ -53,6 +53,7 @@ export async function supprimerMembre(id) {
   if (!Number.isInteger(n) || n <= 0) return { ok: false, erreur: "Demande invalide." };
 
   try {
+    await assurerColonneRegion();
     const { rows } = await query(`DELETE FROM members WHERE id = $1 RETURNING ${COLONNES}`, [n]);
     if (!rows.length) return { ok: false, erreur: "Membre introuvable (déjà supprimée ?)." };
     revalidatePath("/admin");
@@ -73,6 +74,7 @@ const FicheRestauree = z.object({
   telephone: z.string().regex(/^\d{9}$/),
   tranche_age: z.string().min(1).max(30),
   ville: z.string().min(1).max(80),
+  region: texteNul(40),
   statut: z.string().min(1).max(60),
   activite: texteNul(120),
   interets: z.array(z.string().max(60)).max(20),
@@ -94,13 +96,14 @@ export async function restaurerMembre(fiche) {
   const m = p.data;
 
   try {
+    await assurerColonneRegion();
     await query(
       `INSERT INTO members (${COLONNES})
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
       [
         m.id, m.prenom, m.nom, m.telephone, m.tranche_age, m.ville, m.statut, m.activite,
         m.interets, m.source, m.motivation, m.consent_data, m.consent_image, m.etat, m.notes,
-        m.created_at, m.updated_at,
+        m.created_at, m.updated_at, m.region,
       ],
     );
   } catch (e) {

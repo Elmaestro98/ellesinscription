@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS members (
   telephone     text        NOT NULL UNIQUE,  -- 9 chiffres, sans indicatif
   tranche_age   text        NOT NULL,
   ville         text        NOT NULL,
+  region        text,                         -- ajoutée après coup : vide pour les premières membres
   statut        text        NOT NULL,
   activite      text,
   interets      text[]      NOT NULL DEFAULT '{}',
@@ -40,3 +41,6 @@ CREATE TABLE IF NOT EXISTS push_abonnements (
   appareil    text,
   created_at  timestamptz NOT NULL DEFAULT now()
 );
+
+-- Colonne ajoutée après la création de la table
+ALTER TABLE members ADD COLUMN IF NOT EXISTS region text;

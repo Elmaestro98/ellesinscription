@@ -235,7 +235,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
       if (!mots.length) return true;
       if (chiffres.length >= 2 && m.telephone.includes(chiffres)) return true;
       const texte = simplifier(
-        [m.prenom, m.nom, m.ville, m.statut, m.activite, ...m.interets].join(" "),
+        [m.prenom, m.nom, m.ville, m.region || "", m.statut, m.activite, ...m.interets].join(" "),
       );
       return mots.every((w) => texte.includes(w));
     });
@@ -361,8 +361,8 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setQ("")}
-            placeholder="Nom, numéro, ville, intérêt…"
-            aria-label="Rechercher une membre : nom, numéro, ville ou intérêt"
+            placeholder="Nom, numéro, ville, région…"
+            aria-label="Rechercher une membre : nom, numéro, ville, région ou intérêt"
           />
           <kbd title="Appuyez sur / pour chercher">/</kbd>
         </div>
@@ -420,6 +420,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
               <div className="fiche">
                 <dl>
                   <div><dt>Âge</dt><dd>{m.tranche_age}</dd></div>
+                  <div><dt>Région</dt><dd>{m.region || "—"}</dd></div>
                   <div><dt>Statut</dt><dd>{m.statut}{m.activite ? ` · ${m.activite}` : ""}</dd></div>
                   <div><dt>Intérêts</dt><dd>{m.interets.join(", ") || "—"}</dd></div>
                   <div><dt>Connue par</dt><dd>{m.source || "—"}</dd></div>

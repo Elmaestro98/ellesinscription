@@ -21,7 +21,7 @@ export default function Bienvenue({ prenom, nom, ville, numero, lienWhatsApp }) 
 
   async function inviter() {
     const url = window.location.origin;
-    const texte = `Je viens de rejoindre Elles, un club ouvert à toutes les femmes au Sénégal. Rejoignez-nous : ${url}`;
+    const texte = `Je viens de rejoindre Elles, un club ouvert à toutes les femmes à partir de 35 ans au Sénégal. Rejoignez-nous : ${url}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: "Elles · Club féminin", text: texte, url });

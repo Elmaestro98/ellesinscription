@@ -33,3 +33,14 @@ if (process.env.NODE_ENV !== "production") globalForPg.__ellesPool = pool;
 export function query(text, params) {
   return pool.query(text, params);
 }
+
+// Ajoute la colonne "region" si elle n'existe pas encore (une seule fois par démarrage).
+// Les membres inscrites avant l'ajout gardent une région vide.
+let regionPrete = null;
+export function assurerColonneRegion() {
+  regionPrete ??= query("ALTER TABLE members ADD COLUMN IF NOT EXISTS region text").catch((e) => {
+    regionPrete = null;
+    throw e;
+  });
+  return regionPrete;
+}

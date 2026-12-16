@@ -1,10 +1,11 @@
 // POST /api/adhesion : enregistre une nouvelle adhésion.
 import { NextResponse, after } from "next/server";
 import { z } from "zod";
-import { query, normalizePhone } from "@/lib/db";
+import { query, normalizePhone, assurerColonneRegion } from "@/lib/db";
 import { essai, ipDepuis } from "@/lib/limite";
 import { annoncerInscription } from "@/lib/push";
 import { TRANCHES_AGE } from "@/lib/tranches";
+import { REGIONS } from "@/lib/regions";
 
 const TAILLE_MAX = 10_000; // 10 Ko : largement assez pour une adhésion
 
@@ -28,8 +29,11 @@ const Adhesion = z.object({
     }
     return n;
   }),
-  trancheAge: z.string().refine((v) => TRANCHES_AGE.includes(v), {
+  trancheAge: z.any().refine((v) => TRANCHES_AGE.includes(v), {
     message: "Choisissez une tranche d'âge proposée (à partir de 35 ans).",
+  }),
+  region: z.any().refine((v) => REGIONS.includes(v), {
+    message: "Choisissez votre région.",
   }),
   ville: texte(80),
   statut: texte(60),
@@ -91,11 +95,12 @@ export async function POST(request) {
 
   const d = parsed.data;
   try {
+    await assurerColonneRegion();
     const { rows } = await query(
       `INSERT INTO members
          (prenom, nom, telephone, tranche_age, ville, statut, activite,
-          interets, source, motivation, consent_data, consent_image)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+          interets, source, motivation, consent_data, consent_image, region)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
        RETURNING id`,
       [
         d.prenom,
@@ -110,6 +115,7 @@ export async function POST(request) {
         d.motivation,
         d.consentData,
         d.consentImage,
+        d.region,
       ],
     );
     const id = Number(rows[0].id);

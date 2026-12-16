@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { normalizePhone, formatPhone } from "@/lib/phone";
 import { TRANCHES_AGE } from "@/lib/tranches";
+import { REGIONS } from "@/lib/regions";
 import Icone from "./Icone";
 import Femmes from "./Femmes";
 import Reseaux from "./Reseaux";
@@ -50,6 +51,7 @@ const VIDE = {
   nom: "",
   telephone: "",
   trancheAge: "",
+  region: "",
   ville: "",
   statut: "",
   activite: "",
@@ -74,6 +76,7 @@ function valider(etape, f) {
     if (!f.trancheAge) e.trancheAge = "Choisissez votre tranche d'âge.";
   }
   if (etape === 1) {
+    if (!REGIONS.includes(f.region)) e.region = "Choisissez votre région.";
     if (!f.ville.trim()) e.ville = "Indiquez votre ville.";
     if (!f.statut) e.statut = "Choisissez ce qui vous correspond le mieux.";
   }
@@ -203,6 +206,7 @@ export default function Adhesion({ membres = null }) {
         const repris = { ...VIDE, ...b.f, site: "" };
         // Une tranche d'âge qui n'est plus proposée doit être choisie à nouveau
         if (!TRANCHES_AGE.includes(repris.trancheAge)) repris.trancheAge = "";
+        if (!REGIONS.includes(repris.region)) repris.region = "";
         setF(repris);
         if (Number.isInteger(b.etape))
           setEtape(Math.min(Math.max(b.etape, 0), 3));
@@ -344,8 +348,8 @@ export default function Adhesion({ membres = null }) {
             <p className="signature">Club féminin</p>
             <div className="hero-efface">
               <p className="lead">
-                Un club ouvert à toutes les femmes, partout au Sénégal. Quelques
-                questions et c&apos;est parti !
+                Un club ouvert à toutes les femmes à partir de 35 ans, partout au
+                Sénégal. Quelques questions et c&apos;est parti !
               </p>
               <a className="hero-lien" href="/club">
                 Découvrir le club avec Dokhé <Icone nom="droite" taille={16} />
@@ -522,6 +526,27 @@ export default function Adhesion({ membres = null }) {
                         activités.
                       </p>
                       <Champ
+                        id="region"
+                        label="Votre région"
+                        error={err("region")}
+                        key={`r${essai}`}
+                      >
+                        <select
+                          id="region"
+                          className={f.region ? "filled" : ""}
+                          value={f.region}
+                          onChange={maj("region")}
+                          aria-invalid={!!err("region")}
+                        >
+                          <option value="" disabled hidden></option>
+                          {REGIONS.map((r) => (
+                            <option key={r} value={r}>
+                              {r}
+                            </option>
+                          ))}
+                        </select>
+                      </Champ>
+                      <Champ
                         id="ville"
                         label="Votre ville"
                         error={err("ville")}
@@ -624,6 +649,10 @@ export default function Adhesion({ membres = null }) {
                           <div>
                             <dt>Âge</dt>
                             <dd>{f.trancheAge}</dd>
+                          </div>
+                          <div>
+                            <dt>Région</dt>
+                            <dd>{f.region}</dd>
                           </div>
                           <div>
                             <dt>Ville</dt>

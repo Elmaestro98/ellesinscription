@@ -1,5 +1,5 @@
 // GET /api/admin/export : export CSV de toutes les membres (protégé par proxy.js).
-import { query, formatPhone, ETATS } from "@/lib/db";
+import { query, formatPhone, ETATS, assurerColonneRegion } from "@/lib/db";
 import { estConnectee } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -17,14 +17,15 @@ export async function GET() {
     return new Response("Connexion requise.", { status: 401 });
   }
 
+  await assurerColonneRegion();
   const { rows } = await query(
-    `SELECT id, prenom, nom, telephone, tranche_age, ville, statut, activite,
+    `SELECT id, prenom, nom, telephone, tranche_age, ville, region, statut, activite,
             interets, source, motivation, consent_data, consent_image, etat, created_at
        FROM members ORDER BY created_at DESC`,
   );
 
   const header = [
-    "ID", "Prénom", "Nom", "Téléphone", "Âge", "Ville", "Statut", "Activité",
+    "ID", "Prénom", "Nom", "Téléphone", "Âge", "Ville", "Région", "Statut", "Activité",
     "Centres d'intérêt", "Source", "Motivation", "Accord données", "Accord image",
     "État", "Inscrite le",
   ];
@@ -37,6 +38,7 @@ export async function GET() {
       formatPhone(r.telephone),
       r.tranche_age,
       r.ville,
+      r.region,
       r.statut,
       r.activite,
       (r.interets || []).join(", "),

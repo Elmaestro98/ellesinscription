@@ -40,7 +40,7 @@ Essayez avec d'autres mots, choisissez une question ci-dessous, ou écrivez dire
 mots-clés: c'est quoi, cest quoi, elles, club, presentation, presente, but, objectif, mission, pourquoi, histoire, qui etes vous, a propos, association
 suite: Qui peut rejoindre ?, Quelles sont les activités ?, Qu'est-ce que ça m'apporte ?
 
-**Elles** est un club féminin, ouvert à toutes les femmes, partout au Sénégal.
+**Elles** est un club féminin, ouvert à toutes les femmes **à partir de 35 ans**, partout au Sénégal.
 Notre devise : **« Ensemble, plus fortes. »**
 [À COMPLÉTER : la mission du club en 1 ou 2 phrases]
 [À COMPLÉTER : date et ville de création, qui l'a fondé]
@@ -49,8 +49,8 @@ Notre devise : **« Ensemble, plus fortes. »**
 mots-clés: qui peut, rejoindre, adherer, devenir membre, condition, conditions, age, ans, homme, hommes, ville, region, dakar, thies, saint louis, ziguinchor, etudiante, ouvert, ouverte, critere
 suite: Comment s'inscrire ?
 
-Le club est ouvert à **toutes les femmes, partout au Sénégal**, quelle que soit votre ville ou votre situation : étudiante, entrepreneure, salariée, femme au foyer…
-[À COMPLÉTER : âge minimum (le formulaire commence à 35 ans), autres conditions éventuelles]
+Le club est ouvert à **toutes les femmes à partir de 35 ans, partout au Sénégal**, quelle que soit votre ville ou votre situation : étudiante, entrepreneure, salariée, femme au foyer…
+[À COMPLÉTER : autres conditions éventuelles]
 
 ## Quelles sont les activités ?
 mots-clés: activite, activites, faire, programme, atelier, ateliers, formation, formations, sport, bien etre, culture, sortie, sorties, reseau, networking, solidarite, theme, themes
