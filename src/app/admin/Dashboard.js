@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ETATS } from "@/lib/etats";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, numeroWhatsApp, lienAppel } from "@/lib/phone";
 import { majEtat, supprimerMembre, restaurerMembre } from "./actions";
 import Icone from "../Icone";
 import { annoncer } from "../Toasts";
@@ -463,7 +463,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
                     className="adm-btn wa"
                     target="_blank"
                     rel="noopener noreferrer"
-                    href={`https://wa.me/221${m.telephone}?text=${encodeURIComponent(WHATSAPP_BIENVENUE(m.prenom))}`}
+                    href={`https://wa.me/${numeroWhatsApp(m.telephone)}?text=${encodeURIComponent(WHATSAPP_BIENVENUE(m.prenom))}`}
                     onClick={() => {
                       if (m.etat === "nouvelle") {
                         notifier(`Vous avez écrit à ${m.prenom}.`, {
@@ -476,7 +476,7 @@ export default function Dashboard({ membres, total, qInitial = "", etatInitial =
                   >
                     WhatsApp
                   </a>
-                  <a className="adm-btn ghost" href={`tel:+221${m.telephone}`}>Appeler</a>
+                  <a className="adm-btn ghost" href={lienAppel(m.telephone)}>Appeler</a>
                   {aConfirmer === m.id ? (
                     <div className="suppr-confirme" role="group" aria-label="Confirmer la suppression">
                       <span>Supprimer définitivement {m.prenom} {m.nom} ?</span>

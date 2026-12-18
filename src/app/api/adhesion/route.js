@@ -24,7 +24,7 @@ const Adhesion = z.object({
   telephone: z.string().transform((v, ctx) => {
     const n = normalizePhone(v);
     if (!n) {
-      ctx.addIssue({ code: "custom", message: "Numéro sénégalais invalide." });
+      ctx.addIssue({ code: "custom", message: "Numéro invalide. Au Sénégal : 9 chiffres (ex. 77 123 45 67). À l'étranger : commencez par l'indicatif du pays (ex. +33 6 12 34 56 78)." });
       return z.NEVER;
     }
     return n;

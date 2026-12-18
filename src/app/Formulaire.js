@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { normalizePhone, formatPhone } from "@/lib/phone";
 import { MOIS, anneesProposees, dateIso, ageDepuis, dateLisible, erreurNaissance } from "@/lib/age";
-import { REGIONS } from "@/lib/regions";
+import { REGIONS, HORS_SENEGAL } from "@/lib/regions";
 import Icone from "./Icone";
 import Femmes from "./Femmes";
 import Reseaux from "./Reseaux";
@@ -74,7 +74,7 @@ function valider(etape, f) {
     if (!f.telephone.trim()) e.telephone = "Indiquez votre numéro de téléphone.";
     else if (!normalizePhone(f.telephone))
       e.telephone =
-        "Numéro invalide : 9 chiffres commençant par 70, 75, 76, 77, 78 ou 33.";
+        "Numéro invalide. Au Sénégal : 9 chiffres (ex. 77 123 45 67). À l'étranger : commencez par l'indicatif du pays (ex. +33 6 12 34 56 78).";
     if (!f.jourN || !f.moisN || !f.anneeN)
       e.naissance = "Indiquez votre date de naissance (jour, mois et année).";
     else {
@@ -99,11 +99,16 @@ function valider(etape, f) {
 }
 
 /* ====== Petits composants ====== */
-function Champ({ id, label, error, children }) {
+function Champ({ id, label, error, aide, children }) {
   return (
     <div className={`field${error ? " err" : ""}`}>
       {children}
       <label htmlFor={id}>{label}</label>
+      {aide && (
+        <p className="aide" id={`${id}-aide`}>
+          {aide}
+        </p>
+      )}
       {error && (
         <p className="msg" id={`${id}-err`} role="alert">
           {error}
@@ -533,6 +538,7 @@ export default function Adhesion({ membres = null }) {
                       <Champ
                         id="telephone"
                         label="Téléphone (WhatsApp)"
+                        aide="Hors du Sénégal ? Commencez par l'indicatif du pays, par exemple +33 ou +1."
                         error={err("telephone")}
                         key={`t${essai}`}
                       >
@@ -553,7 +559,8 @@ export default function Adhesion({ membres = null }) {
                               }));
                           }}
                           aria-invalid={!!err("telephone")}
-                          maxLength={20}
+                          aria-describedby="telephone-aide"
+                          maxLength={24}
                         />
                       </Champ>
                       <DateNaissance
@@ -599,7 +606,7 @@ export default function Adhesion({ membres = null }) {
                       </Champ>
                       <Champ
                         id="ville"
-                        label="Votre ville"
+                        label={f.region === HORS_SENEGAL ? "Votre ville et votre pays" : "Votre ville"}
                         error={err("ville")}
                         key={`v${essai}`}
                       >

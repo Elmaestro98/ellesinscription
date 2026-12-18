@@ -71,7 +71,7 @@ const FicheRestauree = z.object({
   id: z.coerce.number().int().positive(),
   prenom: z.string().trim().min(1).max(60),
   nom: z.string().trim().min(1).max(60),
-  telephone: z.string().regex(/^\d{9}$/),
+  telephone: z.string().regex(/^(\d{9}|\+[1-9]\d{7,14})$/), // Sénégal (9 chiffres) ou international
   tranche_age: z.string().min(1).max(30),
   ville: z.string().min(1).max(80),
   region: texteNul(40),

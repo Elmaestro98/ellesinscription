@@ -1,4 +1,6 @@
-// Page "Découvrir Elles" : le chatbot en grand.
+// Page "Découvrir Elles" : le chatbot en grand
+ 
+
 import Chatbot from "../Chatbot";
 import Icone from "../Icone";
 import Reseaux from "../Reseaux";
@@ -36,7 +38,7 @@ export default function ClubPage() {
       <footer className="footer">
         <Reseaux variante="pied" />
         <p>
-          Elles · Club féminin — Contacts : <a href="tel:+221772445144">77 244 51 44</a> ·{" "}
+          Elles | Club féminin — Contacts : <a href="tel:+221772445144">77 244 51 44</a> ·{" "}
           <a href="tel:+221774169785">77 416 97 85</a>
         </p>
       </footer>

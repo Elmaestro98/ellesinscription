@@ -194,7 +194,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .naissance-menus .field:nth-child(2) { grid-area: mois; }
   .naissance-menus .field:nth-child(3) { grid-area: annee; }
 }
-.naissance .aide { margin: 6px 0 0; font-size: 13px; color: var(--mut); }
+.aide { margin: 6px 2px 0; font-size: 13px; line-height: 1.4; color: var(--mut); }
 .naissance.err select { border-color: var(--err); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {

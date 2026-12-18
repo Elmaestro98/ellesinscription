@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS members (
   id            bigserial PRIMARY KEY,
   prenom        text        NOT NULL,
   nom           text        NOT NULL,
-  telephone     text        NOT NULL UNIQUE,  -- 9 chiffres, sans indicatif
+  telephone     text        NOT NULL UNIQUE,  -- Sénégal : 9 chiffres sans indicatif ; étranger : "+" et indicatif
   tranche_age   text        NOT NULL,
   ville         text        NOT NULL,
   region        text,                         -- ajoutée après coup : vide pour les premières membres
