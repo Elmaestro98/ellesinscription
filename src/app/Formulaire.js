@@ -10,6 +10,7 @@ import Reseaux from "./Reseaux";
 import Bienvenue from "./Bienvenue";
 import Toasts, { useToasts } from "./Toasts";
 import ScrubSecours from "./ScrubSecours";
+import CompteurMembres from "./CompteurMembres";
 
 /* ====== Listes modifiables (stockées en texte, pas de migration nécessaire) ====== */
 const STATUTS = [
@@ -431,9 +432,7 @@ export default function Adhesion({ membres = null }) {
             >
               <span aria-hidden="true">
                 Déjà{" "}
-                <strong className="compteur-n" style={{ "--total": membres }}>
-                  <span className="compteur-txt">{membres}</span>
-                </strong>{" "}
+                <CompteurMembres total={membres} />{" "}
                 femmes nous ont rejoint
               </span>
             </p>
