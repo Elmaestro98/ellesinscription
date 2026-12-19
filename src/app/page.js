@@ -4,8 +4,8 @@ import Chatbot from "./Chatbot";
 import { chargerFiche } from "@/lib/fiche";
 import { query } from "@/lib/db";
 
-// Le nombre de membres est relu au plus toutes les 5 minutes.
-export const revalidate = 300;
+// Le nombre de membres est relu dans la base à chaque visite : il est toujours à jour.
+export const dynamic = "force-dynamic";
 
 async function compterMembres() {
   try {

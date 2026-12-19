@@ -43,7 +43,7 @@ const SOURCES = [
 const ETAPES = ["Vous", "Votre situation", "Vos envies", "Confirmation"];
 const DRAFT_KEY = "elles-adhesion-brouillon";
 // Le compteur "Déjà X femmes" ne s'affiche qu'à partir de ce nombre de membres.
-const SEUIL_COMPTEUR = 20;
+const SEUIL_COMPTEUR = 1;
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP || "221777307658";
 
 const VIDE = {
