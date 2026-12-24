@@ -233,7 +233,11 @@ function Membres({ c }) {
   return (
     <details className="avt-membres">
       <summary>
-        Membres de la commission <em>{n}/{MEMBRES_MAX}</em>{n >= MEMBRES_MAX && " · complète"}
+        <span>Membres de la commission</span>
+        <em className={n >= MEMBRES_MAX ? "complete" : undefined}>
+          {n}/{MEMBRES_MAX}
+          {n >= MEMBRES_MAX && " · complète"}
+        </em>
       </summary>
       {n === 0 ? (
         <p className="vide">Personne n&apos;a encore rejoint cette commission.</p>

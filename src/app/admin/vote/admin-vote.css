@@ -85,3 +85,30 @@
 }
 .avt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avt-photo:focus-visible { outline: none; box-shadow: var(--focus); }
+.avt-membres summary em { white-space: nowrap; }
+.avt-membres summary em.complete { background: #fff4d6; color: #8a5a00; }
+
+/* ===== Téléphone ===== */
+@media (max-width: 560px) {
+  /* L'en-tête ne reste plus collé en haut : il prenait un cinquième de l'écran */
+  .adm-top { position: static; }
+
+  .avt-commission { padding: 16px 14px; }
+
+  /* Les 4 étapes en grille 2 × 2, au lieu de 3 + 1 */
+  .avt-etapes .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .avt-etapes .seg-btn { width: 100%; padding: 6px 8px; }
+
+  /* Titre « Membres de la commission » : la pastille passe à la ligne proprement */
+  .avt-membres summary { flex-wrap: wrap; row-gap: 4px; padding: 10px 0; }
+
+  /* Chaque membre : le nom, puis les boutons en dessous, toujours alignés pareil */
+  .avt-membre { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .avt-membre-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .avt-membre-actions > * { width: 100%; justify-content: center; text-align: center; }
+
+  /* Boutons des candidatures : même largeur, faciles à toucher */
+  .avt-cand-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .avt-cand-actions .adm-btn { width: 100%; min-height: 42px; }
+  .avt-cand-actions .adm-btn:only-child { grid-column: 1 / -1; }
+}
