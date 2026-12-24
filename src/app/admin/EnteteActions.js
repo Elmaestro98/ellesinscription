@@ -52,6 +52,9 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
       <ZoneToasts accueil={accueil} />
       <div className="adm-top-actions">
         <BoutonNotifications clePublique={clePublique} />
+        <a className="adm-btn" href="/admin/vote">
+          Élections
+        </a>
         <button type="button" className="adm-btn" onClick={exporter} disabled={export_}>
           <Icone nom="telecharger" taille={16} />{" "}
           {export_ ? "Export…" : (<>Export<span className="txt-long">&nbsp;CSV</span></>)}

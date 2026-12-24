@@ -1,0 +1,87 @@
+/* ===== Admin : élections des commissions ===== */
+.avt-liste { display: grid; gap: 16px; }
+.avt-commission { padding: 18px 20px; transition: opacity 0.2s; }
+.avt-commission.charge { opacity: 0.7; }
+
+.avt-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.avt-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 700;
+}
+.avt-titre { flex: 1; min-width: 0; }
+.avt-titre h2 { margin: 0; font-size: 17px; }
+.avt-titre p { margin: 2px 0 0; font-size: 13px; color: var(--mut); }
+.avt-attente { color: var(--orc); }
+@media (max-width: 560px) { .avt-tete { flex-wrap: wrap; } .avt-tete .pastille { width: 100%; justify-content: center; } }
+
+.avt-etapes { margin-bottom: 14px; }
+.avt-aide { font-size: 13px; color: var(--mut); margin: 8px 0 0; }
+.seg-btn.avt-e-candidatures[aria-pressed="true"] { background: var(--vio); }
+.seg-btn.avt-e-vote[aria-pressed="true"] { background: var(--wa); }
+.seg-btn.avt-e-cloture[aria-pressed="true"] { background: #6e5a78; }
+.seg-btn.avt-e-resultats[aria-pressed="true"] { background: #c98a00; }
+
+.avt-cands { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.avt-cand {
+  border: 1.5px solid var(--line); border-radius: var(--r-field); padding: 12px 14px;
+  border-left-width: 5px;
+}
+.avt-cand.s-en_attente { border-left-color: var(--orc); }
+.avt-cand.s-validee { border-left-color: var(--wa); }
+.avt-cand.s-refusee { border-left-color: var(--err); opacity: 0.7; }
+.avt-cand[aria-busy="true"] { opacity: 0.6; }
+.avt-cand-tete { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.avt-cand-tete b { color: var(--deep); }
+.avt-tel { display: block; font-size: 13px; color: var(--mut); }
+.avt-statut { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.avt-statut.s-en_attente { background: rgba(176, 38, 200, 0.12); color: var(--vio); }
+.avt-statut.s-validee { background: rgba(31, 168, 85, 0.14); color: light-dark(#13773b, #6fdc9b); }
+.avt-statut.s-refusee { background: rgba(210, 60, 94, 0.12); color: var(--err); }
+.avt-pres {
+  margin: 8px 0 4px; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.avt-pres.ouverte { display: block; }
+.avt-cand-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.avt-cand-actions .adm-btn { min-height: 38px; padding: 6px 14px; font-size: 13px; }
+.adm-btn.avt-valider { background: var(--wa); }
+.adm-btn.avt-refuser { background: var(--err); }
+.adm-btn.avt-neutre { background: var(--soft); color: var(--vio); }
+
+.avt-res { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--line); }
+.avt-res h3 { margin: 0; font-size: 15px; color: var(--deep); }
+.avt-res .avt-aide { margin: 2px 0 10px; }
+.avt-bar em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.avt-bar.elue span { font-weight: 700; color: var(--deep); }
+.avt-bar:not(.elue) i { background: var(--lilas); opacity: 0.6; }
+
+/* Membres de la commission */
+.avt-membres { margin-top: 14px; border: 1.5px solid var(--line); border-radius: var(--r-field); padding: 0 14px; }
+.avt-membres summary {
+  cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px;
+  font-weight: 600; color: var(--deep); list-style-position: inside;
+}
+.avt-membres summary em {
+  font-style: normal; font-size: 12px; font-weight: 700;
+  background: var(--soft); color: var(--vio); border-radius: 20px; padding: 0 8px;
+}
+.avt-membres[open] { padding-bottom: 12px; }
+.avt-membres ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.avt-membre {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 8px 0; border-top: 1px solid var(--line);
+}
+.avt-membre[aria-busy="true"] { opacity: 0.6; }
+.avt-membre-nom b { color: var(--deep); }
+.avt-membre-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.avt-membre-actions .adm-btn { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+
+/* Photo des candidates */
+.avt-cand-qui { flex: 1; min-width: 0; }
+.avt-photo {
+  flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--line); display: grid; place-items: center;
+  background: var(--soft); color: var(--vio); font-weight: 700; text-decoration: none;
+}
+.avt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avt-photo:focus-visible { outline: none; box-shadow: var(--focus); }

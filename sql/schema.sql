@@ -46,3 +46,74 @@ CREATE TABLE IF NOT EXISTS push_abonnements (
 -- Colonne ajoutée après la création de la table
 ALTER TABLE members ADD COLUMN IF NOT EXISTS region text;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS date_naissance date;
+
+-- ===== Élections des commissions =====
+-- (Ces tables sont aussi créées automatiquement par le site : voir src/lib/vote.js)
+
+-- Étape de l'élection de chaque commission (une commission absente est aux candidatures)
+CREATE TABLE IF NOT EXISTS vote_commissions (
+  slug        text        PRIMARY KEY,
+  etape       text        NOT NULL DEFAULT 'candidatures'
+              CHECK (etape IN ('candidatures', 'vote', 'cloture', 'resultats')),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+
+-- Une membre se présente à une commission ; le bureau valide avant le vote
+CREATE TABLE IF NOT EXISTS vote_candidatures (
+  id           bigserial   PRIMARY KEY,
+  commission   text        NOT NULL,
+  member_id    bigint      NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  presentation text        NOT NULL,
+  statut       text        NOT NULL DEFAULT 'en_attente'
+               CHECK (statut IN ('en_attente', 'validee', 'refusee')),
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (commission, member_id)
+);
+
+-- Un seul vote par membre et par commission (clé primaire)
+CREATE TABLE IF NOT EXISTS vote_bulletins (
+  commission     text        NOT NULL,
+  member_id      bigint      NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  candidature_id bigint      NOT NULL REFERENCES vote_candidatures(id) ON DELETE CASCADE,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (commission, member_id)
+);
+
+-- Membres de chaque commission (sans être candidate à la présidence).
+-- Une candidate à la présidence y est aussi ajoutée automatiquement.
+CREATE TABLE IF NOT EXISTS commission_membres (
+  commission  text        NOT NULL,
+  member_id   bigint      NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (commission, member_id)
+);
+-- Une membre ne fait partie que d'une seule commission. S'il existait des doublons
+-- (avant cette règle), on garde la commission rejointe en premier.
+DELETE FROM commission_membres a USING commission_membres b
+ WHERE a.member_id = b.member_id
+   AND (a.created_at, a.commission) > (b.created_at, b.commission);
+CREATE UNIQUE INDEX IF NOT EXISTS commission_membres_une_seule ON commission_membres (member_id);
+-- Une commission compte au plus 5 membres (candidates comprises). La base le vérifie
+-- elle-même, une inscription à la fois : la limite tient même si deux membres
+-- s'inscrivent au même instant. Le nombre 5 est aussi dans src/lib/commissions.js.
+CREATE OR REPLACE FUNCTION commission_membres_limite() RETURNS trigger AS $$
+BEGIN
+  -- Déjà dans une commission : pas une nouvelle place, le doublon est refusé ensuite.
+  IF EXISTS (SELECT 1 FROM commission_membres WHERE member_id = NEW.member_id) THEN
+    RETURN NEW;
+  END IF;
+  PERFORM pg_advisory_xact_lock(hashtext('commission_membres:' || NEW.commission));
+  IF (SELECT count(*) FROM commission_membres WHERE commission = NEW.commission) >= 5 THEN
+    RAISE EXCEPTION 'commission complete' USING ERRCODE = 'EL005';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER commission_membres_limite
+  BEFORE INSERT ON commission_membres
+  FOR EACH ROW EXECUTE FUNCTION commission_membres_limite();
+
+-- Photo des candidates à la présidence (obligatoire depuis l'ajout de cette colonne).
+-- Réduite par le téléphone avant l'envoi : environ 50 Ko, au format JPEG.
+ALTER TABLE vote_candidatures ADD COLUMN IF NOT EXISTS photo bytea;
+ALTER TABLE vote_candidatures ADD COLUMN IF NOT EXISTS photo_type text;

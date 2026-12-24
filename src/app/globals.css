@@ -37,7 +37,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, select, textarea { font: inherit; color: inherit; }
+/* Dans une couche "base" : même effet partout, mais les pages de vote (Tailwind / shadcn)
+   peuvent donner leur propre couleur aux boutons et aux champs. */
+@layer base {
+  button, input, select, textarea { font: inherit; color: inherit; }
+}
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

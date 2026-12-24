@@ -1,0 +1,98 @@
+/* ===== Pages de vote : Tailwind CSS + shadcn/ui aux couleurs d'Elles =====
+   Ce fichier n'est importé que par src/app/vote/layout.js : le reste du site n'est pas concerné. */
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Couleurs d'Elles (thème clair, sobre) */
+:root {
+  --radius: 0.85rem;
+  --background: #fbf8fd;
+  --foreground: #24132d;
+  --card: #ffffff;
+  --card-foreground: #24132d;
+  --popover: #ffffff;
+  --popover-foreground: #24132d;
+  --primary: #4a0063; /* violet profond du logo */
+  --primary-foreground: #ffffff;
+  --secondary: #f3ecf7;
+  --secondary-foreground: #4a0063;
+  --muted: #f3ecf7;
+  --muted-foreground: #6e5a78;
+  --accent: #f3ecf7;
+  --accent-foreground: #4a0063;
+  --destructive: #c8344f;
+  --border: #e9dff0;
+  --input: #ded0e7;
+  --ring: #b026c8;
+  /* Le fil doré de la page d'accueil : réservé à l'avancement et à l'élue */
+  --fil: #e8a917;
+  --fil-clair: #fff4d6;
+  --orchidee: #b026c8;
+  --vert: #1f8f4e;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-dancing), cursive;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-fil: var(--fil);
+  --color-fil-clair: var(--fil-clair);
+  --color-orchidee: var(--orchidee);
+  --color-vert: var(--vert);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light; /* les pages de vote restent claires, comme un bulletin papier */
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Champ invisible anti-robots (repris de la page d'accueil) */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Le fil doré : la barre d'avancement de l'élection se remplit à l'arrivée sur la page */
+@keyframes fil-trace { from { transform: scaleX(0); } }
+.fil-trace { transform-origin: left; animation: fil-trace 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes barre-monte { from { transform: scaleX(0); } }
+.barre-monte { transform-origin: left; animation: barre-monte 0.8s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Perles du fil : apparition une à une, puis pouls lent sur les votes ouverts */
+@keyframes perle-entre { from { opacity: 0; transform: scale(0.4); } }
+.perle-entre { animation: perle-entre 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes perle-pouls { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
+.perle-pouls { animation: perle-pouls 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes point-direct { 50% { opacity: 0.35; } }
+.point-direct { animation: point-direct 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fil-trace, .barre-monte, .perle-entre, .perle-pouls, .point-direct { animation: none; }
+  .perle-pouls { display: none; }
+}

@@ -1,6 +1,12 @@
 // Icônes vectorielles sobres (trait fin, couleur du texte).
 const TRACES = {
   droite: <path d="M5 12h14M13 6l6 6-6 6" />,
+  photo: (
+    <>
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
   gauche: <path d="M19 12H5M11 6l-6 6 6 6" />,
   envoyer: <path d="M5 12h14M13 6l6 6-6 6" />,
   recherche: (
