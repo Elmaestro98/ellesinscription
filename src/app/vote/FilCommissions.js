@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
 import { ETAPES } from "@/lib/commissions";
 import { iconeCommission } from "./icones";
 
-// Part de l'élection accomplie à chaque étape (pour remplir le fil).
-const POIDS = { candidatures: 0.15, vote: 0.5, cloture: 0.8, resultats: 1 };
+// Part de l'élection accomplie à chaque étape. Les candidatures comptent 0 % :
+// l'avancement ne monte qu'à l'ouverture des votes.
+const POIDS = { candidatures: 0, vote: 0.5, cloture: 0.8, resultats: 1 };
 
 const PERLE = {
   candidatures: "border-white/45 bg-white/5 text-white/80",
