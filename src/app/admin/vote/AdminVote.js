@@ -4,7 +4,7 @@
 import { useState, useTransition } from "react";
 import { annoncer } from "../../Toasts";
 import { ETAPES, ORDRE_ETAPES, MEMBRES_MAX } from "@/lib/commissions";
-import { changerEtape, statutCandidature, retirerMembre } from "./actions";
+import { changerEtape, statutCandidature, retirerMembre, ajouterElue } from "./actions";
 
 const STATUT = {
   en_attente: "En attente",
@@ -135,6 +135,8 @@ function Commission({ c, numero, inscrites }) {
       {(c.etape !== "candidatures" || c.resultats.total > 0) && (
         <Resultats r={c.resultats} etape={c.etape} inscrites={inscrites} />
       )}
+
+      {c.elue && <PlaceElue c={c} />}
     </section>
   );
 }
@@ -222,6 +224,39 @@ function Resultats({ r, etape, inscrites }) {
           </div>
         ))
       )}
+    </div>
+  );
+}
+
+/* ---------- Après le vote : l'élue parmi les membres ---------- */
+
+// Les candidates n'occupent pas de place ; seule l'élue doit faire partie des membres.
+function PlaceElue({ c }) {
+  const [enCours, demarrer] = useTransition();
+  const { nom, membre, ailleurs, candidature } = c.elue;
+  const pleine = c.membres.length >= MEMBRES_MAX;
+
+  function ajouter() {
+    demarrer(async () => {
+      const r = await ajouterElue(c.slug, candidature);
+      if (r.ok) annoncer(`${nom} fait maintenant partie de la commission.`, { titre: c.court });
+      else annoncer(r.erreur, { type: "err", titre: "Impossible" });
+    });
+  }
+
+  if (membre) {
+    return <p className="avt-elue ok">✓ {nom}, la présidente élue, fait partie des membres de la commission.</p>;
+  }
+  return (
+    <div className="avt-elue a-faire" aria-busy={enCours}>
+      <p>
+        <b>{nom}</b>, la présidente élue, ne fait pas encore partie des membres de la commission.
+        {ailleurs && <> Elle est membre de « {ailleurs} » : retirez-la d&apos;abord de cette commission.</>}
+        {!ailleurs && pleine && <> La commission est complète : retirez d&apos;abord une membre pour lui faire de la place.</>}
+      </p>
+      <button type="button" className="adm-btn" onClick={ajouter} disabled={enCours || !!ailleurs || pleine}>
+        {enCours ? "Ajout…" : `Ajouter ${nom.split(" ")[0]} aux membres`}
+      </button>
     </div>
   );
 }

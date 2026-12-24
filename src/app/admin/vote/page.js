@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { query, formatPhone } from "@/lib/db";
 import { numeroWhatsApp } from "@/lib/phone";
 import { estConnectee } from "@/lib/auth";
-import { COMMISSIONS } from "@/lib/commissions";
+import { COMMISSIONS, trouverCommission } from "@/lib/commissions";
 import { assurerTablesVote, etapesCommissions, resultats } from "@/lib/vote";
 import { deconnexion } from "../login/actions";
 import Icone from "../../Icone";
@@ -30,7 +30,7 @@ export default async function AdminVotePage() {
     const [etapes, cands, compte, mbs] = await Promise.all([
       etapesCommissions(),
       query(
-        `SELECT c.id, c.commission, c.presentation, c.statut, c.created_at,
+        `SELECT c.id, c.commission, c.member_id, c.presentation, c.statut, c.created_at,
                 (c.photo IS NOT NULL) AS a_photo, m.prenom, m.nom, m.telephone
            FROM vote_candidatures c JOIN members m ON m.id = c.member_id
           ORDER BY c.created_at`,
@@ -44,10 +44,13 @@ export default async function AdminVotePage() {
     ]);
     inscrites = compte.rows[0].n;
     const res = await Promise.all(COMMISSIONS.map((c) => resultats(c.slug)));
+    // Commission de chaque membre (une seule par membre), pour situer l'élue.
+    const commissionDe = new Map(mbs.rows.map((r) => [String(r.id), r.commission]));
     donnees = COMMISSIONS.map((c, i) => ({
       ...c,
       etape: etapes[c.slug],
       resultats: res[i],
+      elue: situerElue(c.slug, etapes[c.slug], res[i], cands.rows, commissionDe),
       membres: mbs.rows
         .filter((r) => r.commission === c.slug)
         .map((r) => ({
@@ -109,4 +112,23 @@ export default async function AdminVotePage() {
       </main>
     </div>
   );
+}
+
+/**
+ * Après le vote : l'élue (s'il y en a une seule en tête) fait-elle partie des membres
+ * de la commission ? Seule l'élue doit occuper une des places ; le bureau l'ajoute.
+ */
+function situerElue(slug, etape, res, cands, commissionDe) {
+  if (etape !== "cloture" && etape !== "resultats") return null;
+  const tete = res.lignes.filter((l) => l.elue);
+  if (tete.length !== 1) return null;
+  const cand = cands.find((r) => String(r.id) === tete[0].id);
+  if (!cand) return null;
+  const sa = commissionDe.get(String(cand.member_id)) ?? null;
+  return {
+    candidature: tete[0].id,
+    nom: `${tete[0].prenom} ${tete[0].nom}`,
+    membre: sa === slug,
+    ailleurs: sa && sa !== slug ? (trouverCommission(sa)?.court ?? sa) : null,
+  };
 }

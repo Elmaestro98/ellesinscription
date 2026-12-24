@@ -3,7 +3,7 @@
 // le bulletin de vote, un message d'attente ou les résultats.
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { trouverCommission, MEMBRES_MAX } from "@/lib/commissions";
+import { trouverCommission } from "@/lib/commissions";
 import { etapeCommission, candidatesValidees, resultats, comptesMembres } from "@/lib/vote";
 import { Card } from "@/components/ui/card";
 import Avancement from "../Avancement";
@@ -64,7 +64,6 @@ export default async function CommissionPage({ params }) {
             etape={etape}
             candidates={candidates}
             resultats={res}
-            complet={nombre >= MEMBRES_MAX}
             rejoindre={<Rejoindre commissions={[c]} seule={c} nombre={nombre} />}
           />
         </>

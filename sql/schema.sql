@@ -80,7 +80,8 @@ CREATE TABLE IF NOT EXISTS vote_bulletins (
 );
 
 -- Membres de chaque commission (sans être candidate à la présidence).
--- Une candidate à la présidence y est aussi ajoutée automatiquement.
+-- Les candidates à la présidence n'y sont pas ajoutées : seule l'élue doit en faire partie
+-- (le bureau l'ajoute depuis l'admin à la fin du vote).
 CREATE TABLE IF NOT EXISTS commission_membres (
   commission  text        NOT NULL,
   member_id   bigint      NOT NULL REFERENCES members(id) ON DELETE CASCADE,
@@ -93,7 +94,7 @@ DELETE FROM commission_membres a USING commission_membres b
  WHERE a.member_id = b.member_id
    AND (a.created_at, a.commission) > (b.created_at, b.commission);
 CREATE UNIQUE INDEX IF NOT EXISTS commission_membres_une_seule ON commission_membres (member_id);
--- Une commission compte au plus 5 membres (candidates comprises). La base le vérifie
+-- Une commission compte au plus 5 membres (les candidates n'y comptent pas). La base le vérifie
 -- elle-même, une inscription à la fois : la limite tient même si deux membres
 -- s'inscrivent au même instant. Le nombre 5 est aussi dans src/lib/commissions.js.
 CREATE OR REPLACE FUNCTION commission_membres_limite() RETURNS trigger AS $$
@@ -117,3 +118,16 @@ CREATE OR REPLACE TRIGGER commission_membres_limite
 -- Réduite par le téléphone avant l'envoi : environ 50 Ko, au format JPEG.
 ALTER TABLE vote_candidatures ADD COLUMN IF NOT EXISTS photo bytea;
 ALTER TABLE vote_candidatures ADD COLUMN IF NOT EXISTS photo_type text;
+-- Une seule candidature à la présidence par membre (une candidature refusée ne compte pas).
+-- La règle n'est posée que s'il n'y a pas déjà de doublon : on ne supprime jamais une
+-- candidature automatiquement. Le site vérifie de toute façon avant d'enregistrer.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM vote_candidatures WHERE statut <> 'refusee'
+     GROUP BY member_id HAVING count(*) > 1
+  ) THEN
+    CREATE UNIQUE INDEX IF NOT EXISTS vote_candidatures_une_seule
+      ON vote_candidatures (member_id) WHERE statut <> 'refusee';
+  END IF;
+END $$;

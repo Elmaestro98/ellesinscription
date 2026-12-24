@@ -9,14 +9,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
-import { PRESENTATION_MIN, PRESENTATION_MAX, MEMBRES_MAX } from "@/lib/commissions";
+import { PRESENTATION_MIN, PRESENTATION_MAX } from "@/lib/commissions";
 import { deposerCandidature, voter } from "../actions";
 import { ChampTelephone, Alerte } from "../champs";
 
-export default function Election({ commission, etape, candidates, resultats, complet = false, rejoindre = null }) {
+export default function Election({ commission, etape, candidates, resultats, rejoindre = null }) {
   return (
     <div className="grid gap-6">
-      {etape === "candidatures" && <Candidature commission={commission} complet={complet} />}
+      {etape === "candidatures" && <Candidature commission={commission} />}
       {etape === "vote" && <Bulletin commission={commission} candidates={candidates} />}
       {etape === "cloture" && (
         <Message
@@ -160,7 +160,7 @@ function ChoixPhoto({ valeur, changer, signaler, erreur }) {
   );
 }
 
-function Candidature({ commission, complet }) {
+function Candidature({ commission }) {
   const [tel, setTel] = useState("");
   const [texte, setTexte] = useState("");
   const [photo, setPhoto] = useState(null); // image réduite, prête à l'envoi
@@ -202,17 +202,12 @@ function Candidature({ commission, complet }) {
       <CardHeader>
         <CardTitle className="text-lg">Se présenter à la présidence</CardTitle>
         <CardDescription className="leading-relaxed">
-          Votre photo et votre présentation seront montrées aux membres au moment du vote.
+          Toute membre du club peut se présenter, une seule candidature par membre. Votre photo et votre
+          présentation seront montrées aux membres au moment du vote.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={envoyer} noValidate className="grid gap-5">
-          {complet && (
-            <p className="rounded-lg border border-fil/40 bg-fil-clair/60 px-3 py-2.5 text-sm leading-relaxed text-foreground">
-              Cette commission est complète ({MEMBRES_MAX} membres). Seules ses membres peuvent encore se présenter à la
-              présidence.
-            </p>
-          )}
           <Alerte pb={pb} />
 
           <ChoixPhoto

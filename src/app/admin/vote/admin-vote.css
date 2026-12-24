@@ -112,3 +112,13 @@
   .avt-cand-actions .adm-btn { width: 100%; min-height: 42px; }
   .avt-cand-actions .adm-btn:only-child { grid-column: 1 / -1; }
 }
+
+/* L'élue parmi les membres (après le vote) */
+.avt-elue { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--r-field); font-size: 14px; }
+.avt-elue.ok { background: rgba(31, 168, 85, 0.1); color: light-dark(#13773b, #6fdc9b); font-weight: 600; }
+.avt-elue.a-faire { background: #fff4d6; color: #5c3d00; display: grid; gap: 10px; }
+.avt-elue.a-faire p { margin: 0; }
+.avt-elue.a-faire b { color: var(--deep); }
+.avt-elue .adm-btn { justify-self: start; }
+@media (max-width: 560px) { .avt-elue .adm-btn { justify-self: stretch; } }
+.avt-elue .adm-btn:disabled { opacity: 0.45; cursor: not-allowed; }

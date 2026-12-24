@@ -70,5 +70,5 @@ export function estEtape(v) {
 export const PRESENTATION_MIN = 30;
 export const PRESENTATION_MAX = 600;
 
-/** Nombre maximum de membres par commission, candidates à la présidence comprises. */
+/** Nombre maximum de membres par commission (les candidates à la présidence n'y comptent pas). */
 export const MEMBRES_MAX = 5;

@@ -62,6 +62,14 @@ async function inscrireDans(slug, memberId) {
 
 const COMPLET = `Cette commission est complète : elle a déjà ses ${MEMBRES_MAX} membres. Choisissez une autre commission.`;
 
+const UNE_CANDIDATURE = "Vous avez déjà une candidature en cours. Une seule candidature à la présidence par membre.";
+
+function dejaCandidate(sa, ici) {
+  if (sa === ici) return "Vous êtes déjà candidate à cette commission.";
+  const nom = trouverCommission(sa)?.court ?? sa;
+  return `Vous êtes déjà candidate à la présidence de la commission « ${nom} ». Une seule candidature par membre : pour changer, contactez le bureau.`;
+}
+
 function dejaAilleurs(slug) {
   const nom = trouverCommission(slug)?.court ?? slug;
   return `Vous faites déjà partie de la commission « ${nom} ». Une membre ne peut rejoindre qu'une seule commission : pour changer, contactez le bureau.`;
@@ -105,11 +113,14 @@ export async function deposerCandidature(slug, telephone, presentation, photo, c
     const membre = await membreParTelephone(tel);
     if (!membre) return { ok: false, champ: "telephone", erreur: PAS_MEMBRE };
 
-    // Une candidate fait partie de la commission qu'elle veut présider : elle ne peut donc
-    // se présenter que dans SA commission (ou dans une commission si elle n'en a pas encore).
-    const place = await inscrireDans(slug, membre.id);
-    if (place.autre) return { ok: false, champ: "telephone", erreur: dejaAilleurs(place.autre) };
-    if (place.complet) return { ok: false, erreur: COMPLET };
+    // Toute membre peut se présenter, dans n'importe quelle commission (même complète) :
+    // une candidate ne prend pas de place de membre. Mais une seule candidature par membre
+    // (une candidature refusée par le bureau ne compte plus).
+    const { rows: deja } = await query(
+      "SELECT commission FROM vote_candidatures WHERE member_id = $1 AND statut <> 'refusee' LIMIT 1",
+      [membre.id],
+    );
+    if (deja.length) return { ok: false, champ: "telephone", erreur: dejaCandidate(deja[0].commission, slug) };
 
     await query(
       `INSERT INTO vote_candidatures (commission, member_id, presentation, photo, photo_type)
@@ -122,7 +133,13 @@ export async function deposerCandidature(slug, telephone, presentation, photo, c
     return { ok: true, prenom: membre.prenom };
   } catch (e) {
     if (e?.code === "23505") {
-      return { ok: false, champ: "telephone", erreur: "Vous êtes déjà candidate à cette commission." };
+      // Deux envois au même instant, ou ancienne candidature refusée dans cette commission.
+      const ici = e.constraint !== "vote_candidatures_une_seule";
+      return {
+        ok: false,
+        champ: "telephone",
+        erreur: ici ? "Vous avez déjà déposé une candidature à cette commission." : UNE_CANDIDATURE,
+      };
     }
     console.error("[deposerCandidature]", e);
     return { ok: false, erreur: ERREUR };
