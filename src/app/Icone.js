@@ -35,6 +35,9 @@ const TRACES = {
   bas: <path d="M6 9l6 6 6-6" />,
   message: <path d="M4 5h16v11H9l-5 4z" />,
   stylo: <path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3" />,
+  urne: <><path d="M4 12h16v8H4z" /><path d="M8 12V5h8v7" /><path d="M10.5 8.5l1.5 1.5 2.5-3" /></>,
+  sortie: <><path d="M10 4H5v16h5" /><path d="M14 8l4 4-4 4M18 12H9" /></>,
+  externe: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></>,
 };
 
 export default function Icone({ nom, taille = 18, className = "" }) {

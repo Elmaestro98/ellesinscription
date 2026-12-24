@@ -53,7 +53,7 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
       <div className="adm-top-actions">
         <BoutonNotifications clePublique={clePublique} />
         <a className="adm-btn" href="/admin/vote">
-          Élections
+          <Icone nom="urne" taille={16} /> Élections
         </a>
         <button type="button" className="adm-btn" onClick={exporter} disabled={export_}>
           <Icone nom="telecharger" taille={16} />{" "}
@@ -61,6 +61,7 @@ export default function EnteteActions({ deconnexion, clePublique = null }) {
         </button>
         <form action={deconnexion}>
           <button className="adm-btn" type="submit" aria-label="Se déconnecter">
+            <Icone nom="sortie" taille={16} />
             <span className="txt-long">Se déconnecter</span>
             <span className="txt-court" aria-hidden="true">Quitter</span>
           </button>

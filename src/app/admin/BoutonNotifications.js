@@ -131,6 +131,7 @@ export default function BoutonNotifications({ clePublique }) {
     >
       <Icone nom={actif ? "cloche" : "clocheOff"} taille={18} />
       <span className="adm-cloche-txt">{occupe ? "…" : actif ? "Alertes activées" : "Notifications"}</span>
+      <span className="txt-court" aria-hidden="true">{occupe ? "…" : "Alertes"}</span>
     </button>
   );
 }

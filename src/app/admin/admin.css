@@ -359,3 +359,28 @@ button.bar { min-height: 40px; }
   .pwa-fermer { grid-row: 1; grid-column: 3; margin: -4px -2px 0 0; }
   .pwa-installer { grid-row: 2; grid-column: 1 / -1; width: 100%; }
 }
+
+/* ===== Téléphones : boutons de l'en-tête en barre d'onglets =====
+   Chaque bouton = une case de même largeur, icône au-dessus et libellé court dessous.
+   Les cases se partagent toujours la largeur de l'écran : aucun bouton (comme
+   « Quitter ») ne peut sortir de l'écran, même avec 4 boutons sur un petit téléphone. */
+@media (max-width: 560px) {
+  .txt-long { display: none; }
+  .txt-court { display: inline; }
+
+  .adm-top-actions {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    gap: 6px; width: 100%; margin-left: 0;
+  }
+  .adm-top-actions > * { min-width: 0; flex: none; }
+  .adm-top-actions form { display: flex; }
+
+  .adm-top-actions .adm-btn,
+  .adm-top-actions > .adm-cloche {
+    width: 100%; min-width: 0; min-height: 54px;
+    flex-direction: column; gap: 3px; padding: 6px 4px;
+    font-size: 12px; line-height: 1.15; white-space: nowrap;
+  }
+  .adm-top-actions .adm-btn > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .adm-top-actions .adm-btn .icone { flex: none; }
+}

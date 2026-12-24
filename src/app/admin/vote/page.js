@@ -89,11 +89,14 @@ export default async function AdminVotePage() {
           <a className="adm-btn" href="/admin">
             <Icone nom="gauche" taille={16} /> Membres
           </a>
-          <a className="adm-btn" href="/vote" target="_blank" rel="noopener">
-            Page publique
+          <a className="adm-btn" href="/vote" target="_blank" rel="noopener" aria-label="Page publique des élections (nouvel onglet)">
+            <Icone nom="externe" taille={16} />
+            <span className="txt-long">Page publique</span>
+            <span className="txt-court" aria-hidden="true">Page vote</span>
           </a>
           <form action={deconnexion}>
             <button className="adm-btn" type="submit" aria-label="Se déconnecter">
+              <Icone nom="sortie" taille={16} />
               <span className="txt-long">Se déconnecter</span>
               <span className="txt-court" aria-hidden="true">Quitter</span>
             </button>
